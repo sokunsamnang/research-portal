@@ -1,0 +1,1298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Digital Literacy Integration in Rural Cambodian Schools | Sala Digital Research</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Source+Sans+3:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #1a365d;
+            --primary-light: #2c5282;
+            --accent: #c6a962;
+            --accent-light: #d4bc7a;
+            --bg-cream: #faf8f5;
+            --bg-warm: #f5f1eb;
+            --text-dark: #1a1a1a;
+            --text-muted: #5a5a5a;
+            --text-light: #8a8a8a;
+            --border: #e8e4dd;
+            --white: #ffffff;
+            --success: #2d6a4f;
+            --warning: #b45309;
+            --danger: #dc2626;
+            --shadow-sm: 0 1px 3px rgba(26, 54, 93, 0.08);
+            --shadow-md: 0 4px 12px rgba(26, 54, 93, 0.1);
+            --shadow-lg: 0 8px 30px rgba(26, 54, 93, 0.12);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Source Sans 3', sans-serif;
+            background: var(--bg-cream);
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        /* Header */
+        .header {
+            background: var(--primary);
+            padding: 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: var(--shadow-md);
+        }
+
+        .header-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 3rem;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            text-decoration: none;
+        }
+
+        .logo-icon {
+            width: 42px;
+            height: 42px;
+            background: var(--accent);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+            color: var(--primary);
+            font-size: 1.25rem;
+        }
+
+        .logo-text {
+            color: var(--white);
+        }
+
+        .logo-text h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.35rem;
+            font-weight: 600;
+            letter-spacing: -0.02em;
+        }
+
+        .logo-text span {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            opacity: 0.7;
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .search-bar {
+            display: flex;
+            align-items: center;
+            background: rgba(255,255,255,0.1);
+            border-radius: 8px;
+            padding: 0.5rem 1rem;
+            width: 320px;
+            transition: all 0.3s ease;
+        }
+
+        .search-bar:focus-within {
+            background: rgba(255,255,255,0.15);
+            box-shadow: 0 0 0 2px var(--accent);
+        }
+
+        .search-bar input {
+            background: none;
+            border: none;
+            color: var(--white);
+            font-size: 0.9rem;
+            width: 100%;
+            outline: none;
+        }
+
+        .search-bar input::placeholder {
+            color: rgba(255,255,255,0.5);
+        }
+
+        .search-icon {
+            color: rgba(255,255,255,0.5);
+            margin-right: 0.5rem;
+        }
+
+        .btn {
+            padding: 0.6rem 1.25rem;
+            border-radius: 6px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            border: none;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 1px solid rgba(255,255,255,0.3);
+            color: var(--white);
+        }
+
+        .btn-outline:hover {
+            background: rgba(255,255,255,0.1);
+            border-color: rgba(255,255,255,0.5);
+        }
+
+        .btn-accent {
+            background: var(--accent);
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        .btn-accent:hover {
+            background: var(--accent-light);
+            transform: translateY(-1px);
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: var(--white);
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-light);
+        }
+
+        .btn-outline-dark {
+            background: transparent;
+            border: 1px solid var(--border);
+            color: var(--text-dark);
+        }
+
+        .btn-outline-dark:hover {
+            background: var(--bg-warm);
+        }
+
+        .btn-success {
+            background: var(--success);
+            color: var(--white);
+        }
+
+        .btn-success:hover {
+            background: #236b4a;
+        }
+
+        .btn-lg {
+            padding: 0.85rem 1.75rem;
+            font-size: 0.95rem;
+        }
+
+        /* Navigation */
+        .main-nav {
+            display: flex;
+            gap: 0;
+            padding: 0 3rem;
+        }
+
+        .nav-item {
+            padding: 0.9rem 1.5rem;
+            color: rgba(255,255,255,0.7);
+            text-decoration: none;
+            font-size: 0.85rem;
+            font-weight: 500;
+            transition: all 0.2s ease;
+            border-bottom: 2px solid transparent;
+        }
+
+        .nav-item:hover {
+            color: var(--white);
+            background: rgba(255,255,255,0.05);
+        }
+
+        .nav-item.active {
+            color: var(--white);
+            border-bottom-color: var(--accent);
+        }
+
+        /* Breadcrumb */
+        .breadcrumb {
+            padding: 1rem 3rem;
+            background: var(--white);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .breadcrumb-list {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            list-style: none;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .breadcrumb-item {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        .breadcrumb-item a {
+            color: var(--primary-light);
+            text-decoration: none;
+        }
+
+        .breadcrumb-item a:hover {
+            text-decoration: underline;
+        }
+
+        .breadcrumb-separator {
+            color: var(--text-light);
+        }
+
+        /* Main Content */
+        .main-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem 3rem;
+            display: grid;
+            grid-template-columns: 1fr 340px;
+            gap: 2rem;
+        }
+
+        /* Paper Content */
+        .paper-content {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .paper-header {
+            background: var(--white);
+            border-radius: 12px;
+            padding: 2rem;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--border);
+        }
+
+        .paper-badges {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            font-size: 0.7rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            border-radius: 4px;
+        }
+
+        .badge-peer-reviewed {
+            background: #d1fae5;
+            color: var(--success);
+        }
+
+        .badge-open-access {
+            background: #dbeafe;
+            color: #1e40af;
+        }
+
+        .badge-preprint {
+            background: #fef3c7;
+            color: var(--warning);
+        }
+
+        .paper-id {
+            font-family: monospace;
+            font-size: 0.8rem;
+            color: var(--text-light);
+            margin-bottom: 0.75rem;
+        }
+
+        .paper-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.85rem;
+            color: var(--primary);
+            line-height: 1.35;
+            margin-bottom: 1rem;
+        }
+
+        .paper-authors {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            margin-bottom: 1rem;
+        }
+
+        .author-link {
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+            padding: 0.35rem 0.75rem;
+            background: var(--bg-warm);
+            border-radius: 20px;
+            text-decoration: none;
+            transition: all 0.2s ease;
+        }
+
+        .author-link:hover {
+            background: var(--primary);
+            color: var(--white);
+        }
+
+        .author-avatar {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: var(--primary);
+            color: var(--white);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.65rem;
+            font-weight: 600;
+        }
+
+        .author-name {
+            font-size: 0.85rem;
+            color: var(--text-dark);
+        }
+
+        .author-link:hover .author-name {
+            color: var(--white);
+        }
+
+        .author-link:hover .author-avatar {
+            background: var(--accent);
+            color: var(--primary);
+        }
+
+        .paper-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+            padding-top: 1rem;
+            border-top: 1px solid var(--border);
+        }
+
+        .meta-item {
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        .meta-icon {
+            font-size: 1rem;
+        }
+
+        /* Abstract Section */
+        .paper-section {
+            background: var(--white);
+            border-radius: 12px;
+            padding: 1.75rem 2rem;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--border);
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.15rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .abstract-text {
+            font-size: 1rem;
+            line-height: 1.8;
+            color: var(--text-dark);
+        }
+
+        .abstract-text p {
+            margin-bottom: 1rem;
+        }
+
+        .abstract-text p:last-child {
+            margin-bottom: 0;
+        }
+
+        /* Keywords */
+        .keywords {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-top: 1.25rem;
+            padding-top: 1.25rem;
+            border-top: 1px solid var(--border);
+        }
+
+        .keyword {
+            padding: 0.35rem 0.85rem;
+            background: var(--bg-warm);
+            border-radius: 20px;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            transition: all 0.2s ease;
+            cursor: pointer;
+        }
+
+        .keyword:hover {
+            background: var(--primary);
+            color: var(--white);
+        }
+
+        /* Full Text Section */
+        .full-text-preview {
+            position: relative;
+        }
+
+        .text-content {
+            font-size: 1rem;
+            line-height: 1.8;
+            color: var(--text-dark);
+            max-height: 400px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .text-content h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.1rem;
+            color: var(--primary);
+            margin: 1.5rem 0 0.75rem;
+        }
+
+        .text-content h3:first-child {
+            margin-top: 0;
+        }
+
+        .text-content p {
+            margin-bottom: 1rem;
+        }
+
+        .text-fade {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 150px;
+            background: linear-gradient(transparent, var(--white));
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+            padding-bottom: 1rem;
+        }
+
+        /* References Section */
+        .references-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .reference-item {
+            display: flex;
+            gap: 0.75rem;
+            padding: 0.75rem;
+            background: var(--bg-warm);
+            border-radius: 8px;
+            font-size: 0.9rem;
+            line-height: 1.5;
+        }
+
+        .reference-number {
+            font-weight: 600;
+            color: var(--primary);
+            flex-shrink: 0;
+        }
+
+        .reference-text {
+            color: var(--text-muted);
+        }
+
+        .reference-text a {
+            color: var(--primary-light);
+            text-decoration: none;
+        }
+
+        .reference-text a:hover {
+            text-decoration: underline;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            display: flex;
+            flex-direction: column;
+            gap: 1.25rem;
+        }
+
+        .sidebar-card {
+            background: var(--white);
+            border-radius: 12px;
+            padding: 1.5rem;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--border);
+        }
+
+        .sidebar-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        /* Download Card */
+        .download-options {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .download-btn {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 1rem;
+            background: var(--bg-warm);
+            border-radius: 8px;
+            text-decoration: none;
+            transition: all 0.2s ease;
+        }
+
+        .download-btn:hover {
+            background: var(--primary);
+            color: var(--white);
+        }
+
+        .download-icon {
+            width: 40px;
+            height: 40px;
+            background: var(--white);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
+            flex-shrink: 0;
+        }
+
+        .download-info h4 {
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: var(--text-dark);
+            margin-bottom: 0.15rem;
+        }
+
+        .download-btn:hover .download-info h4 {
+            color: var(--white);
+        }
+
+        .download-info span {
+            font-size: 0.75rem;
+            color: var(--text-light);
+        }
+
+        .download-btn:hover .download-info span {
+            color: rgba(255,255,255,0.7);
+        }
+
+        /* Citation Card */
+        .citation-stats {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .citation-stat {
+            text-align: center;
+            padding: 1rem;
+            background: var(--bg-warm);
+            border-radius: 8px;
+        }
+
+        .citation-value {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--primary);
+        }
+
+        .citation-label {
+            font-size: 0.75rem;
+            color: var(--text-light);
+        }
+
+        .cite-formats {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .cite-format-btn {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.75rem;
+            background: var(--bg-warm);
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            border: none;
+            width: 100%;
+            text-align: left;
+        }
+
+        .cite-format-btn:hover {
+            background: var(--border);
+        }
+
+        .cite-format-btn span {
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: var(--text-dark);
+        }
+
+        .cite-copy {
+            font-size: 0.75rem;
+            color: var(--primary-light);
+        }
+
+        /* Version History */
+        .version-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .version-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.75rem;
+            padding: 0.75rem;
+            background: var(--bg-warm);
+            border-radius: 8px;
+            transition: all 0.2s ease;
+        }
+
+        .version-item:hover {
+            background: var(--border);
+        }
+
+        .version-item.current {
+            border: 2px solid var(--accent);
+        }
+
+        .version-badge {
+            padding: 0.2rem 0.5rem;
+            background: var(--white);
+            border-radius: 4px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: var(--primary);
+            flex-shrink: 0;
+        }
+
+        .version-item.current .version-badge {
+            background: var(--accent);
+            color: var(--primary);
+        }
+
+        .version-info h4 {
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: var(--text-dark);
+            margin-bottom: 0.15rem;
+        }
+
+        .version-info span {
+            font-size: 0.75rem;
+            color: var(--text-light);
+        }
+
+        .version-info a {
+            font-size: 0.75rem;
+            color: var(--primary-light);
+            text-decoration: none;
+            margin-left: 0.5rem;
+        }
+
+        .version-info a:hover {
+            text-decoration: underline;
+        }
+
+        /* Related Papers */
+        .related-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .related-item {
+            padding: 0.75rem;
+            background: var(--bg-warm);
+            border-radius: 8px;
+            transition: all 0.2s ease;
+            cursor: pointer;
+        }
+
+        .related-item:hover {
+            background: var(--border);
+        }
+
+        .related-title {
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: var(--primary);
+            margin-bottom: 0.35rem;
+            line-height: 1.4;
+        }
+
+        .related-authors {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            margin-bottom: 0.25rem;
+        }
+
+        .related-meta {
+            font-size: 0.7rem;
+            color: var(--text-light);
+        }
+
+        /* Share Card */
+        .share-buttons {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .share-btn {
+            flex: 1;
+            padding: 0.75rem;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            background: var(--white);
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+        }
+
+        .share-btn:hover {
+            background: var(--primary);
+            color: var(--white);
+            border-color: var(--primary);
+        }
+
+        /* Modal */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.5);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 200;
+            padding: 2rem;
+        }
+
+        .modal-overlay.active {
+            display: flex;
+        }
+
+        .modal {
+            background: var(--white);
+            border-radius: 16px;
+            width: 100%;
+            max-width: 600px;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .modal-header {
+            padding: 1.5rem 2rem;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .modal-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.25rem;
+            color: var(--primary);
+        }
+
+        .modal-close {
+            width: 32px;
+            height: 32px;
+            border: none;
+            background: var(--bg-warm);
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1.25rem;
+            color: var(--text-muted);
+            transition: all 0.2s ease;
+        }
+
+        .modal-close:hover {
+            background: var(--border);
+        }
+
+        .modal-body {
+            padding: 1.5rem 2rem;
+        }
+
+        .citation-preview {
+            background: var(--bg-warm);
+            padding: 1rem;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            line-height: 1.6;
+            color: var(--text-dark);
+            margin-bottom: 1rem;
+            font-family: 'Source Sans 3', sans-serif;
+        }
+
+        .modal-actions {
+            display: flex;
+            gap: 0.75rem;
+            justify-content: flex-end;
+        }
+
+        /* Responsive */
+        @media (max-width: 1000px) {
+            .main-container {
+                grid-template-columns: 1fr;
+            }
+            .sidebar {
+                display: grid;
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header-top {
+                padding: 1rem 1.5rem;
+            }
+            .main-nav {
+                padding: 0 1rem;
+                overflow-x: auto;
+            }
+            .breadcrumb {
+                padding: 1rem 1.5rem;
+            }
+            .main-container {
+                padding: 1.5rem;
+            }
+            .paper-title {
+                font-size: 1.5rem;
+            }
+            .sidebar {
+                grid-template-columns: 1fr;
+            }
+            .search-bar {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-top">
+            <a href="index.html" class="logo">
+                <div class="logo-icon">SD</div>
+                <div class="logo-text">
+                    <span>Ministry of Education, Youth and Sport</span>
+                    <h1>Sala Digital Research</h1>
+                </div>
+            </a>
+            <div class="header-actions">
+                <div class="search-bar">
+                    <span class="search-icon">🔍</span>
+                    <input type="text" placeholder="Search papers, authors, keywords...">
+                </div>
+                <a href="submit-paper.html" class="btn btn-accent">✚ Submit Paper</a>
+                <button class="btn btn-outline">Sign In</button>
+            </div>
+        </div>
+        <nav class="main-nav">
+            <a href="index.html" class="nav-item active">Discovery</a>
+            <a href="researcher-profile.html" class="nav-item">My Dashboard</a>
+            <a href="#" class="nav-item">Digital Library</a>
+            <a href="funding-page.html" class="nav-item">Funding</a>
+            <a href="funding-page.html#competitions" class="nav-item">Competitions</a>
+            <a href="#" class="nav-item">About</a>
+        </nav>
+    </header>
+
+    <!-- Breadcrumb -->
+    <div class="breadcrumb">
+        <ul class="breadcrumb-list">
+            <li class="breadcrumb-item"><a href="index.html">Home</a></li>
+            <li class="breadcrumb-separator">›</li>
+            <li class="breadcrumb-item"><a href="#">EdTech</a></li>
+            <li class="breadcrumb-separator">›</li>
+            <li class="breadcrumb-item">Digital Literacy Integration...</li>
+        </ul>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-container">
+        <!-- Paper Content -->
+        <div class="paper-content">
+            <!-- Paper Header -->
+            <div class="paper-header">
+                <div class="paper-badges">
+                    <span class="badge badge-peer-reviewed">Peer Reviewed</span>
+                    <span class="badge badge-open-access">Open Access</span>
+                </div>
+                <div class="paper-id">SD.2025.0042</div>
+                <h1 class="paper-title">Digital Literacy Integration in Rural Cambodian Schools: A Mixed-Methods Study of Teacher Preparedness and Student Outcomes</h1>
+                
+                <div class="paper-authors">
+                    <a href="researcher-profile.html" class="author-link">
+                        <div class="author-avatar">SC</div>
+                        <span class="author-name">Dr. Sokha Chea</span>
+                    </a>
+                    <a href="#" class="author-link">
+                        <div class="author-avatar">VK</div>
+                        <span class="author-name">Dr. Virak Keo</span>
+                    </a>
+                    <a href="#" class="author-link">
+                        <div class="author-avatar">ML</div>
+                        <span class="author-name">Dr. Maria Lopez</span>
+                    </a>
+                </div>
+
+                <div class="paper-meta">
+                    <span class="meta-item">
+                        <span class="meta-icon">📅</span>
+                        Published: January 15, 2025
+                    </span>
+                    <span class="meta-item">
+                        <span class="meta-icon">🏛️</span>
+                        Royal University of Phnom Penh
+                    </span>
+                    <span class="meta-item">
+                        <span class="meta-icon">📊</span>
+                        Mixed Methods
+                    </span>
+                    <span class="meta-item">
+                        <span class="meta-icon">📄</span>
+                        24 pages
+                    </span>
+                </div>
+            </div>
+
+            <!-- Abstract -->
+            <div class="paper-section">
+                <h2 class="section-title">📝 Abstract</h2>
+                <div class="abstract-text">
+                    <p>This study investigates the current state of digital literacy integration in rural Cambodian primary and secondary schools, with particular focus on teacher preparedness and measurable student outcomes. Using a mixed-methods approach combining quantitative surveys (n=847 teachers across 12 provinces) with qualitative interviews (n=45 school administrators), we examine the challenges and successes of Cambodia's digital education initiatives.</p>
+                    <p>Our findings reveal significant disparities in digital infrastructure between urban and rural schools, with only 34% of rural schools having reliable internet access compared to 89% in urban areas. Teacher preparedness scores averaged 2.8 out of 5, indicating moderate confidence in delivering digital curriculum. However, schools with dedicated ICT training programs showed 47% higher student digital competency scores.</p>
+                    <p>The study proposes a tiered implementation framework that prioritizes teacher professional development and community partnership models for sustainable technology integration. These recommendations align with MoEYS's 2025 Digital Education Strategy and provide actionable insights for policy makers and educational administrators.</p>
+                </div>
+                <div class="keywords">
+                    <span class="keyword">Digital Literacy</span>
+                    <span class="keyword">Rural Education</span>
+                    <span class="keyword">Teacher Training</span>
+                    <span class="keyword">Cambodia</span>
+                    <span class="keyword">EdTech</span>
+                    <span class="keyword">Mixed Methods</span>
+                    <span class="keyword">ICT Education</span>
+                </div>
+            </div>
+
+            <!-- Full Text Preview -->
+            <div class="paper-section">
+                <h2 class="section-title">📖 Full Text</h2>
+                <div class="full-text-preview">
+                    <div class="text-content">
+                        <h3>1. Introduction</h3>
+                        <p>The rapid advancement of digital technologies has transformed educational landscapes globally, creating both opportunities and challenges for developing nations. Cambodia, with its young population and growing economy, has recognized the critical importance of digital literacy in preparing students for the 21st-century workforce. The Ministry of Education, Youth and Sport (MoEYS) has implemented various initiatives to integrate information and communication technology (ICT) into the national curriculum since 2015.</p>
+                        <p>However, the digital divide between urban and rural areas remains a significant barrier to equitable educational outcomes. While schools in Phnom Penh and provincial capitals have benefited from infrastructure investments, rural schools often lack basic technological resources and trained personnel. This study addresses this gap by examining the current state of digital literacy education in rural Cambodia.</p>
+                        
+                        <h3>2. Literature Review</h3>
+                        <p>Previous research on digital education in Southeast Asia has highlighted common challenges including infrastructure limitations, teacher confidence, and curriculum relevance (Tham & Tham, 2019; Voogt & Knezek, 2016). In the Cambodian context, studies have focused primarily on urban schools (Sok, 2020) or specific technology interventions (Richardson, 2019), leaving rural implementation largely unexplored.</p>
+                        <p>Teacher preparedness has emerged as a critical factor in successful technology integration across educational contexts. Ertmer and Ottenbreit-Leftwich (2010) identified four key variables...</p>
+                    </div>
+                    <div class="text-fade">
+                        <button class="btn btn-primary btn-lg" onclick="openModal('download')">📥 Download Full Paper (PDF)</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- References -->
+            <div class="paper-section">
+                <h2 class="section-title">📚 References</h2>
+                <div class="references-list">
+                    <div class="reference-item">
+                        <span class="reference-number">[1]</span>
+                        <span class="reference-text">Ertmer, P. A., & Ottenbreit-Leftwich, A. T. (2010). Teacher technology change: How knowledge, confidence, beliefs, and culture intersect. <em>Journal of Research on Technology in Education</em>, 42(3), 255-284. <a href="#">https://doi.org/10.1080/153916...</a></span>
+                    </div>
+                    <div class="reference-item">
+                        <span class="reference-number">[2]</span>
+                        <span class="reference-text">Richardson, J. (2019). Mobile learning initiatives in Cambodian schools: A pilot study. <em>Asian Journal of Distance Education</em>, 14(2), 67-82.</span>
+                    </div>
+                    <div class="reference-item">
+                        <span class="reference-number">[3]</span>
+                        <span class="reference-text">Sok, S. (2020). ICT integration in Cambodian urban secondary schools: Teachers' perspectives and practices. <em>Cambodian Journal of Educational Research</em>, 3(1), 45-62.</span>
+                    </div>
+                    <div class="reference-item">
+                        <span class="reference-number">[4]</span>
+                        <span class="reference-text">Tham, C. M., & Tham, J. C. (2019). Digital literacy in ASEAN: Comparative analysis of national policies. <em>Computers & Education</em>, 132, 112-126.</span>
+                    </div>
+                    <div class="reference-item">
+                        <span class="reference-number">[5]</span>
+                        <span class="reference-text">Voogt, J., & Knezek, G. (2016). Guest Editorial: Technology enhanced quality education for all. <em>Educational Technology & Society</em>, 19(3), 1-4.</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <!-- Download Options -->
+            <div class="sidebar-card">
+                <h3 class="sidebar-title">📥 Download</h3>
+                <div class="download-options">
+                    <a href="#" class="download-btn" onclick="openModal('download'); return false;">
+                        <div class="download-icon">📄</div>
+                        <div class="download-info">
+                            <h4>PDF Full Text</h4>
+                            <span>2.4 MB • English</span>
+                        </div>
+                    </a>
+                    <a href="#" class="download-btn">
+                        <div class="download-icon">📑</div>
+                        <div class="download-info">
+                            <h4>Supplementary Data</h4>
+                            <span>856 KB • Excel</span>
+                        </div>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Citation Stats -->
+            <div class="sidebar-card">
+                <h3 class="sidebar-title">📊 Citations</h3>
+                <div class="citation-stats">
+                    <div class="citation-stat">
+                        <div class="citation-value">12</div>
+                        <div class="citation-label">Total Citations</div>
+                    </div>
+                    <div class="citation-stat">
+                        <div class="citation-value">847</div>
+                        <div class="citation-label">Downloads</div>
+                    </div>
+                </div>
+                <div class="cite-formats">
+                    <button class="cite-format-btn" onclick="openModal('cite')">
+                        <span>APA 7th Edition</span>
+                        <span class="cite-copy">Copy</span>
+                    </button>
+                    <button class="cite-format-btn" onclick="openModal('cite')">
+                        <span>MLA 9th Edition</span>
+                        <span class="cite-copy">Copy</span>
+                    </button>
+                    <button class="cite-format-btn" onclick="openModal('cite')">
+                        <span>Chicago Style</span>
+                        <span class="cite-copy">Copy</span>
+                    </button>
+                    <button class="cite-format-btn" onclick="openModal('cite')">
+                        <span>BibTeX</span>
+                        <span class="cite-copy">Copy</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Version History -->
+            <div class="sidebar-card">
+                <h3 class="sidebar-title">📋 Version History</h3>
+                <div class="version-list">
+                    <div class="version-item current">
+                        <span class="version-badge">v3</span>
+                        <div class="version-info">
+                            <h4>Current Version</h4>
+                            <span>Jan 15, 2025 • Peer Reviewed</span>
+                        </div>
+                    </div>
+                    <div class="version-item">
+                        <span class="version-badge">v2</span>
+                        <div class="version-info">
+                            <h4>Revised Manuscript</h4>
+                            <span>Dec 3, 2024</span>
+                            <a href="#">View</a>
+                        </div>
+                    </div>
+                    <div class="version-item">
+                        <span class="version-badge">v1</span>
+                        <div class="version-info">
+                            <h4>Initial Preprint</h4>
+                            <span>Oct 18, 2024</span>
+                            <a href="#">View</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Share -->
+            <div class="sidebar-card">
+                <h3 class="sidebar-title">🔗 Share</h3>
+                <div class="share-buttons">
+                    <button class="share-btn" title="Twitter">𝕏</button>
+                    <button class="share-btn" title="LinkedIn">in</button>
+                    <button class="share-btn" title="Facebook">f</button>
+                    <button class="share-btn" title="Email">✉</button>
+                    <button class="share-btn" title="Copy Link">🔗</button>
+                </div>
+            </div>
+
+            <!-- Related Papers -->
+            <div class="sidebar-card">
+                <h3 class="sidebar-title">📎 Related Papers</h3>
+                <div class="related-list">
+                    <div class="related-item">
+                        <div class="related-title">Teacher Professional Development for ICT Integration: A National Assessment</div>
+                        <div class="related-authors">Keo, V., Sun, B.</div>
+                        <div class="related-meta">2024 • 8 citations</div>
+                    </div>
+                    <div class="related-item">
+                        <div class="related-title">Infrastructure Challenges in Rural Cambodian Education: A Policy Analysis</div>
+                        <div class="related-authors">Prak, S., Thun, C.</div>
+                        <div class="related-meta">2024 • 15 citations</div>
+                    </div>
+                    <div class="related-item">
+                        <div class="related-title">Student Digital Competency Framework for Southeast Asian Schools</div>
+                        <div class="related-authors">Lopez, M. et al.</div>
+                        <div class="related-meta">2023 • 23 citations</div>
+                    </div>
+                </div>
+            </div>
+        </aside>
+    </div>
+
+    <!-- Citation Modal -->
+    <div class="modal-overlay" id="citeModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h2 class="modal-title">Cite This Paper</h2>
+                <button class="modal-close" onclick="closeModal('cite')">×</button>
+            </div>
+            <div class="modal-body">
+                <h4 style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 0.75rem;">APA 7th Edition</h4>
+                <div class="citation-preview">
+                    Chea, S., Keo, V., & Lopez, M. (2025). Digital literacy integration in rural Cambodian schools: A mixed-methods study of teacher preparedness and student outcomes. <em>Sala Digital Research</em>. https://saladigital.edu.kh/papers/SD.2025.0042
+                </div>
+                <div class="modal-actions">
+                    <button class="btn btn-outline-dark">Download RIS</button>
+                    <button class="btn btn-primary">📋 Copy to Clipboard</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Download Modal -->
+    <div class="modal-overlay" id="downloadModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h2 class="modal-title">Download Paper</h2>
+                <button class="modal-close" onclick="closeModal('download')">×</button>
+            </div>
+            <div class="modal-body">
+                <p style="margin-bottom: 1.5rem; color: var(--text-muted);">This paper is published under a Creative Commons Attribution 4.0 International License (CC BY 4.0). You are free to share and adapt the material with appropriate credit.</p>
+                <div class="download-options">
+                    <a href="#" class="download-btn">
+                        <div class="download-icon">📄</div>
+                        <div class="download-info">
+                            <h4>PDF Full Text</h4>
+                            <span>2.4 MB • English</span>
+                        </div>
+                    </a>
+                    <a href="#" class="download-btn">
+                        <div class="download-icon">📊</div>
+                        <div class="download-info">
+                            <h4>Research Data (Excel)</h4>
+                            <span>856 KB • Survey responses & analysis</span>
+                        </div>
+                    </a>
+                    <a href="#" class="download-btn">
+                        <div class="download-icon">📁</div>
+                        <div class="download-info">
+                            <h4>All Files (ZIP)</h4>
+                            <span>3.8 MB • Complete package</span>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function openModal(type) {
+            if (type === 'cite') {
+                document.getElementById('citeModal').classList.add('active');
+            } else if (type === 'download') {
+                document.getElementById('downloadModal').classList.add('active');
+            }
+        }
+
+        function closeModal(type) {
+            if (type === 'cite') {
+                document.getElementById('citeModal').classList.remove('active');
+            } else if (type === 'download') {
+                document.getElementById('downloadModal').classList.remove('active');
+            }
+        }
+
+        // Close modal on overlay click
+        document.querySelectorAll('.modal-overlay').forEach(overlay => {
+            overlay.addEventListener('click', (e) => {
+                if (e.target === overlay) {
+                    overlay.classList.remove('active');
+                }
+            });
+        });
+
+        // Close modal on Escape key
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                document.querySelectorAll('.modal-overlay').forEach(m => m.classList.remove('active'));
+            }
+        });
+    </script>
+</body>
+</html>

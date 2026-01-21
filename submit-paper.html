@@ -1,0 +1,1374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Submit Paper | Sala Digital Research Portal</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Source+Sans+3:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #1a365d;
+            --primary-light: #2c5282;
+            --accent: #c6a962;
+            --accent-light: #d4bc7a;
+            --bg-cream: #faf8f5;
+            --bg-warm: #f5f1eb;
+            --text-dark: #1a1a1a;
+            --text-muted: #5a5a5a;
+            --text-light: #8a8a8a;
+            --border: #e8e4dd;
+            --white: #ffffff;
+            --success: #2d6a4f;
+            --warning: #b45309;
+            --danger: #dc2626;
+            --shadow-sm: 0 1px 3px rgba(26, 54, 93, 0.08);
+            --shadow-md: 0 4px 12px rgba(26, 54, 93, 0.1);
+            --shadow-lg: 0 8px 30px rgba(26, 54, 93, 0.12);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Source Sans 3', sans-serif;
+            background: var(--bg-cream);
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        /* Header */
+        .header {
+            background: var(--primary);
+            padding: 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: var(--shadow-md);
+        }
+
+        .header-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 3rem;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            text-decoration: none;
+        }
+
+        .logo-icon {
+            width: 42px;
+            height: 42px;
+            background: var(--accent);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+            color: var(--primary);
+            font-size: 1.25rem;
+        }
+
+        .logo-text {
+            color: var(--white);
+        }
+
+        .logo-text h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.35rem;
+            font-weight: 600;
+            letter-spacing: -0.02em;
+        }
+
+        .logo-text span {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            opacity: 0.7;
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .btn {
+            padding: 0.6rem 1.25rem;
+            border-radius: 6px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            border: none;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 1px solid rgba(255,255,255,0.3);
+            color: var(--white);
+        }
+
+        .btn-outline:hover {
+            background: rgba(255,255,255,0.1);
+            border-color: rgba(255,255,255,0.5);
+        }
+
+        .btn-accent {
+            background: var(--accent);
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        .btn-accent:hover {
+            background: var(--accent-light);
+            transform: translateY(-1px);
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: var(--white);
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-light);
+        }
+
+        .btn-success {
+            background: var(--success);
+            color: var(--white);
+        }
+
+        .btn-success:hover {
+            background: #236b4a;
+        }
+
+        .btn-outline-dark {
+            background: transparent;
+            border: 1px solid var(--border);
+            color: var(--text-dark);
+        }
+
+        .btn-outline-dark:hover {
+            background: var(--bg-warm);
+        }
+
+        .btn-lg {
+            padding: 0.85rem 2rem;
+            font-size: 0.95rem;
+        }
+
+        .btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        /* Navigation */
+        .main-nav {
+            display: flex;
+            gap: 0;
+            padding: 0 3rem;
+        }
+
+        .nav-item {
+            padding: 0.9rem 1.5rem;
+            color: rgba(255,255,255,0.7);
+            text-decoration: none;
+            font-size: 0.85rem;
+            font-weight: 500;
+            transition: all 0.2s ease;
+            border-bottom: 2px solid transparent;
+        }
+
+        .nav-item:hover {
+            color: var(--white);
+            background: rgba(255,255,255,0.05);
+        }
+
+        .nav-item.active {
+            color: var(--white);
+            border-bottom-color: var(--accent);
+        }
+
+        /* Page Header */
+        .page-header {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+            padding: 2.5rem 3rem;
+            color: var(--white);
+        }
+
+        .page-header-content {
+            max-width: 900px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .page-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .page-subtitle {
+            font-size: 1rem;
+            opacity: 0.8;
+        }
+
+        /* Wizard Container */
+        .wizard-container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 2rem 3rem;
+        }
+
+        /* Steps Indicator */
+        .steps-indicator {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 2.5rem;
+            position: relative;
+        }
+
+        .steps-indicator::before {
+            content: '';
+            position: absolute;
+            top: 20px;
+            left: 60px;
+            right: 60px;
+            height: 3px;
+            background: var(--border);
+            z-index: 0;
+        }
+
+        .step {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.75rem;
+            position: relative;
+            z-index: 1;
+            cursor: pointer;
+        }
+
+        .step-number {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: var(--white);
+            border: 3px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            color: var(--text-light);
+            transition: all 0.3s ease;
+        }
+
+        .step.active .step-number {
+            border-color: var(--accent);
+            background: var(--accent);
+            color: var(--primary);
+        }
+
+        .step.completed .step-number {
+            border-color: var(--success);
+            background: var(--success);
+            color: var(--white);
+        }
+
+        .step-label {
+            font-size: 0.8rem;
+            font-weight: 500;
+            color: var(--text-light);
+            text-align: center;
+        }
+
+        .step.active .step-label {
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        .step.completed .step-label {
+            color: var(--success);
+        }
+
+        /* Step Content */
+        .step-content {
+            display: none;
+        }
+
+        .step-content.active {
+            display: block;
+            animation: fadeIn 0.4s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Form Card */
+        .form-card {
+            background: var(--white);
+            border-radius: 16px;
+            padding: 2rem;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--border);
+            margin-bottom: 1.5rem;
+        }
+
+        .form-card-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.25rem;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .form-card-subtitle {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            margin-bottom: 1.5rem;
+        }
+
+        /* Form Elements */
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group:last-child {
+            margin-bottom: 0;
+        }
+
+        .form-label {
+            display: block;
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: var(--text-dark);
+            margin-bottom: 0.5rem;
+        }
+
+        .form-label .required {
+            color: var(--danger);
+            margin-left: 0.25rem;
+        }
+
+        .form-label .optional {
+            color: var(--text-light);
+            font-weight: 400;
+            font-size: 0.8rem;
+        }
+
+        .form-input,
+        .form-select,
+        .form-textarea {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            font-size: 0.95rem;
+            font-family: inherit;
+            transition: all 0.2s ease;
+            background: var(--white);
+        }
+
+        .form-input:focus,
+        .form-select:focus,
+        .form-textarea:focus {
+            outline: none;
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px rgba(198, 169, 98, 0.15);
+        }
+
+        .form-textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .form-help {
+            font-size: 0.8rem;
+            color: var(--text-light);
+            margin-top: 0.35rem;
+        }
+
+        /* File Upload */
+        .file-upload {
+            border: 2px dashed var(--border);
+            border-radius: 12px;
+            padding: 3rem 2rem;
+            text-align: center;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            background: var(--bg-warm);
+        }
+
+        .file-upload:hover {
+            border-color: var(--accent);
+            background: rgba(198, 169, 98, 0.05);
+        }
+
+        .file-upload.dragover {
+            border-color: var(--accent);
+            background: rgba(198, 169, 98, 0.1);
+        }
+
+        .file-upload-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .file-upload h4 {
+            font-size: 1.1rem;
+            color: var(--text-dark);
+            margin-bottom: 0.5rem;
+        }
+
+        .file-upload p {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-bottom: 1rem;
+        }
+
+        .file-upload input[type="file"] {
+            display: none;
+        }
+
+        .file-upload .btn {
+            pointer-events: none;
+        }
+
+        /* Uploaded File */
+        .uploaded-file {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem;
+            background: var(--bg-warm);
+            border-radius: 10px;
+            margin-top: 1rem;
+        }
+
+        .uploaded-file-icon {
+            width: 48px;
+            height: 48px;
+            background: var(--white);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
+
+        .uploaded-file-info {
+            flex: 1;
+        }
+
+        .uploaded-file-info h4 {
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: var(--text-dark);
+            margin-bottom: 0.15rem;
+        }
+
+        .uploaded-file-info span {
+            font-size: 0.8rem;
+            color: var(--text-light);
+        }
+
+        .uploaded-file-remove {
+            width: 32px;
+            height: 32px;
+            border: none;
+            background: var(--white);
+            border-radius: 50%;
+            cursor: pointer;
+            color: var(--text-muted);
+            font-size: 1.1rem;
+            transition: all 0.2s ease;
+        }
+
+        .uploaded-file-remove:hover {
+            background: var(--danger);
+            color: var(--white);
+        }
+
+        /* Checkbox/Radio Groups */
+        .checkbox-group,
+        .radio-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+        }
+
+        .checkbox-item,
+        .radio-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.6rem 1rem;
+            background: var(--bg-warm);
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .checkbox-item:hover,
+        .radio-item:hover {
+            background: var(--border);
+        }
+
+        .checkbox-item input,
+        .radio-item input {
+            width: 18px;
+            height: 18px;
+            accent-color: var(--accent);
+        }
+
+        .checkbox-item label,
+        .radio-item label {
+            font-size: 0.9rem;
+            color: var(--text-dark);
+            cursor: pointer;
+        }
+
+        /* Category Tags */
+        .category-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .category-tag {
+            padding: 0.5rem 1rem;
+            background: var(--bg-warm);
+            border: 2px solid transparent;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .category-tag:hover {
+            border-color: var(--border);
+        }
+
+        .category-tag.selected {
+            background: var(--primary);
+            color: var(--white);
+            border-color: var(--primary);
+        }
+
+        /* Keywords Input */
+        .keywords-input {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            padding: 0.5rem;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            min-height: 48px;
+            align-items: center;
+        }
+
+        .keywords-input:focus-within {
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px rgba(198, 169, 98, 0.15);
+        }
+
+        .keyword-tag {
+            display: flex;
+            align-items: center;
+            gap: 0.35rem;
+            padding: 0.35rem 0.75rem;
+            background: var(--primary);
+            color: var(--white);
+            border-radius: 15px;
+            font-size: 0.8rem;
+        }
+
+        .keyword-remove {
+            cursor: pointer;
+            opacity: 0.7;
+        }
+
+        .keyword-remove:hover {
+            opacity: 1;
+        }
+
+        .keywords-input input {
+            flex: 1;
+            min-width: 120px;
+            border: none;
+            outline: none;
+            padding: 0.35rem;
+            font-size: 0.9rem;
+        }
+
+        /* Author Entry */
+        .authors-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .author-entry {
+            display: flex;
+            gap: 0.75rem;
+            align-items: flex-start;
+        }
+
+        .author-entry .form-input {
+            flex: 1;
+        }
+
+        .author-entry .btn-remove {
+            padding: 0.75rem;
+            background: var(--bg-warm);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            color: var(--text-muted);
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .author-entry .btn-remove:hover {
+            background: var(--danger);
+            color: var(--white);
+            border-color: var(--danger);
+        }
+
+        .add-author-btn {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.75rem;
+            background: none;
+            border: 1px dashed var(--border);
+            border-radius: 8px;
+            color: var(--text-muted);
+            cursor: pointer;
+            font-size: 0.9rem;
+            width: 100%;
+            justify-content: center;
+            transition: all 0.2s ease;
+        }
+
+        .add-author-btn:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+        /* Review Summary */
+        .review-section {
+            margin-bottom: 1.5rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .review-section:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+
+        .review-label {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--text-light);
+            margin-bottom: 0.35rem;
+        }
+
+        .review-value {
+            font-size: 1rem;
+            color: var(--text-dark);
+        }
+
+        .review-value.title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.2rem;
+            color: var(--primary);
+        }
+
+        .review-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .review-tag {
+            padding: 0.3rem 0.75rem;
+            background: var(--bg-warm);
+            border-radius: 15px;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+
+        /* Success State */
+        .success-card {
+            text-align: center;
+            padding: 3rem 2rem;
+        }
+
+        .success-icon {
+            width: 100px;
+            height: 100px;
+            background: linear-gradient(135deg, var(--success) 0%, #4ade80 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            margin: 0 auto 1.5rem;
+            color: var(--white);
+            animation: scaleIn 0.5s ease;
+        }
+
+        @keyframes scaleIn {
+            from { transform: scale(0); }
+            to { transform: scale(1); }
+        }
+
+        .success-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.75rem;
+            color: var(--primary);
+            margin-bottom: 0.75rem;
+        }
+
+        .success-message {
+            font-size: 1rem;
+            color: var(--text-muted);
+            margin-bottom: 1.5rem;
+            max-width: 500px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .paper-id-display {
+            display: inline-block;
+            padding: 0.75rem 1.5rem;
+            background: var(--bg-warm);
+            border-radius: 8px;
+            font-family: monospace;
+            font-size: 1.1rem;
+            color: var(--primary);
+            margin-bottom: 2rem;
+        }
+
+        .success-actions {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+        }
+
+        /* Navigation Buttons */
+        .wizard-nav {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 2rem;
+        }
+
+        /* License Info */
+        .license-info {
+            display: flex;
+            gap: 1rem;
+            padding: 1rem;
+            background: #dbeafe;
+            border-radius: 10px;
+            align-items: flex-start;
+        }
+
+        .license-icon {
+            width: 48px;
+            height: 48px;
+            background: var(--white);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            flex-shrink: 0;
+        }
+
+        .license-text h4 {
+            font-size: 0.95rem;
+            color: #1e40af;
+            margin-bottom: 0.25rem;
+        }
+
+        .license-text p {
+            font-size: 0.85rem;
+            color: #3b82f6;
+        }
+
+        /* Preprint Option */
+        .preprint-option {
+            display: flex;
+            gap: 1rem;
+            padding: 1.25rem;
+            background: #fef3c7;
+            border-radius: 10px;
+            align-items: flex-start;
+            margin-top: 1rem;
+        }
+
+        .preprint-option input {
+            width: 20px;
+            height: 20px;
+            accent-color: var(--warning);
+            margin-top: 0.1rem;
+        }
+
+        .preprint-text h4 {
+            font-size: 0.95rem;
+            color: var(--warning);
+            margin-bottom: 0.25rem;
+        }
+
+        .preprint-text p {
+            font-size: 0.85rem;
+            color: #92400e;
+        }
+
+        /* Template Checker */
+        .template-checker {
+            margin-top: 1rem;
+            padding: 1rem;
+            background: #d1fae5;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .template-checker.error {
+            background: #fee2e2;
+        }
+
+        .checker-icon {
+            font-size: 1.25rem;
+        }
+
+        .checker-text {
+            font-size: 0.9rem;
+            color: var(--success);
+        }
+
+        .template-checker.error .checker-text {
+            color: var(--danger);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header-top {
+                padding: 1rem 1.5rem;
+            }
+            .main-nav {
+                padding: 0 1rem;
+                overflow-x: auto;
+            }
+            .page-header {
+                padding: 1.5rem;
+            }
+            .wizard-container {
+                padding: 1.5rem;
+            }
+            .steps-indicator {
+                gap: 0.5rem;
+            }
+            .steps-indicator::before {
+                left: 30px;
+                right: 30px;
+            }
+            .step-number {
+                width: 36px;
+                height: 36px;
+                font-size: 0.85rem;
+            }
+            .step-label {
+                font-size: 0.7rem;
+            }
+            .form-card {
+                padding: 1.5rem;
+            }
+            .author-entry {
+                flex-direction: column;
+            }
+            .author-entry .btn-remove {
+                align-self: flex-end;
+            }
+            .success-actions {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-top">
+            <a href="index.html" class="logo">
+                <div class="logo-icon">SD</div>
+                <div class="logo-text">
+                    <span>Ministry of Education, Youth and Sport</span>
+                    <h1>Sala Digital Research</h1>
+                </div>
+            </a>
+            <div class="header-actions">
+                <span style="color: rgba(255,255,255,0.7); font-size: 0.9rem;">Dr. Sokha Chea</span>
+                <a href="researcher-profile.html" class="btn btn-outline">My Dashboard</a>
+            </div>
+        </div>
+        <nav class="main-nav">
+            <a href="index.html" class="nav-item">Discovery</a>
+            <a href="researcher-profile.html" class="nav-item">My Dashboard</a>
+            <a href="#" class="nav-item">Digital Library</a>
+            <a href="funding-page.html" class="nav-item">Funding</a>
+            <a href="funding-page.html#competitions" class="nav-item">Competitions</a>
+            <a href="#" class="nav-item">About</a>
+        </nav>
+    </header>
+
+    <!-- Page Header -->
+    <div class="page-header">
+        <div class="page-header-content">
+            <h1 class="page-title">Submit Your Research</h1>
+            <p class="page-subtitle">Share your work with the Cambodian education research community</p>
+        </div>
+    </div>
+
+    <!-- Wizard Container -->
+    <div class="wizard-container">
+        <!-- Steps Indicator -->
+        <div class="steps-indicator">
+            <div class="step active" data-step="1">
+                <div class="step-number">1</div>
+                <span class="step-label">Upload Manuscript</span>
+            </div>
+            <div class="step" data-step="2">
+                <div class="step-number">2</div>
+                <span class="step-label">Metadata & Tags</span>
+            </div>
+            <div class="step" data-step="3">
+                <div class="step-number">3</div>
+                <span class="step-label">Review & Submit</span>
+            </div>
+            <div class="step" data-step="4">
+                <div class="step-number">4</div>
+                <span class="step-label">Complete</span>
+            </div>
+        </div>
+
+        <!-- Step 1: Upload Manuscript -->
+        <div class="step-content active" id="step1">
+            <div class="form-card">
+                <h2 class="form-card-title">📄 Upload Your Manuscript</h2>
+                <p class="form-card-subtitle">Upload your research paper in Word (.docx) or PDF format</p>
+
+                <div class="file-upload" id="fileUpload">
+                    <input type="file" id="manuscriptFile" accept=".pdf,.doc,.docx">
+                    <div class="file-upload-icon">📤</div>
+                    <h4>Drag and drop your file here</h4>
+                    <p>or click to browse from your computer</p>
+                    <span class="btn btn-outline-dark">Choose File</span>
+                </div>
+
+                <div class="uploaded-file" id="uploadedFile" style="display: none;">
+                    <div class="uploaded-file-icon">📄</div>
+                    <div class="uploaded-file-info">
+                        <h4 id="fileName">document.pdf</h4>
+                        <span id="fileSize">2.4 MB</span>
+                    </div>
+                    <button class="uploaded-file-remove" onclick="removeFile()">×</button>
+                </div>
+
+                <div class="template-checker" id="templateChecker" style="display: none;">
+                    <span class="checker-icon">✓</span>
+                    <span class="checker-text">Template check passed. Your document follows the required format.</span>
+                </div>
+
+                <p class="form-help" style="margin-top: 1rem;">
+                    Maximum file size: 25MB. For best results, use our 
+                    <a href="#" style="color: var(--primary-light);">manuscript template</a>.
+                </p>
+            </div>
+
+            <div class="form-card">
+                <h2 class="form-card-title">📎 Supplementary Materials <span class="optional">(Optional)</span></h2>
+                <p class="form-card-subtitle">Upload additional files such as datasets, images, or appendices</p>
+
+                <div class="file-upload" id="suppUpload" style="padding: 1.5rem;">
+                    <input type="file" id="suppFile" multiple>
+                    <p style="margin: 0;">Drop files here or <strong>click to browse</strong></p>
+                </div>
+            </div>
+
+            <div class="wizard-nav">
+                <div></div>
+                <button class="btn btn-accent btn-lg" onclick="nextStep()">Continue to Metadata →</button>
+            </div>
+        </div>
+
+        <!-- Step 2: Metadata -->
+        <div class="step-content" id="step2">
+            <div class="form-card">
+                <h2 class="form-card-title">📝 Paper Details</h2>
+                <p class="form-card-subtitle">Provide information about your research</p>
+
+                <div class="form-group">
+                    <label class="form-label">Paper Title <span class="required">*</span></label>
+                    <input type="text" class="form-input" placeholder="Enter the full title of your paper" id="paperTitle">
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Abstract <span class="required">*</span></label>
+                    <textarea class="form-textarea" rows="6" placeholder="Provide a comprehensive abstract (150-300 words)" id="paperAbstract"></textarea>
+                    <p class="form-help">Include research objectives, methodology, key findings, and conclusions.</p>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Authors <span class="required">*</span></label>
+                    <div class="authors-list" id="authorsList">
+                        <div class="author-entry">
+                            <input type="text" class="form-input" placeholder="Author name" value="Dr. Sokha Chea">
+                            <input type="text" class="form-input" placeholder="Affiliation" value="Royal University of Phnom Penh">
+                            <input type="email" class="form-input" placeholder="Email" value="sokha.chea@rupp.edu.kh">
+                        </div>
+                    </div>
+                    <button type="button" class="add-author-btn" onclick="addAuthor()">+ Add Another Author</button>
+                </div>
+            </div>
+
+            <div class="form-card">
+                <h2 class="form-card-title">🏷️ Categories & Keywords</h2>
+                <p class="form-card-subtitle">Help others discover your research</p>
+
+                <div class="form-group">
+                    <label class="form-label">Primary Category <span class="required">*</span></label>
+                    <div class="category-tags" id="categoryTags">
+                        <span class="category-tag" onclick="toggleCategory(this)">Curriculum Development</span>
+                        <span class="category-tag" onclick="toggleCategory(this)">Teacher Training</span>
+                        <span class="category-tag selected" onclick="toggleCategory(this)">EdTech</span>
+                        <span class="category-tag" onclick="toggleCategory(this)">Policy Analysis</span>
+                        <span class="category-tag" onclick="toggleCategory(this)">STEM Education</span>
+                        <span class="category-tag" onclick="toggleCategory(this)">Early Childhood</span>
+                        <span class="category-tag" onclick="toggleCategory(this)">Higher Education</span>
+                        <span class="category-tag" onclick="toggleCategory(this)">Special Education</span>
+                    </div>
+                    <p class="form-help">You can select multiple categories for cross-listing.</p>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Research Methodology <span class="required">*</span></label>
+                    <div class="radio-group">
+                        <div class="radio-item">
+                            <input type="radio" name="methodology" id="quant" value="quantitative">
+                            <label for="quant">Quantitative</label>
+                        </div>
+                        <div class="radio-item">
+                            <input type="radio" name="methodology" id="qual" value="qualitative">
+                            <label for="qual">Qualitative</label>
+                        </div>
+                        <div class="radio-item">
+                            <input type="radio" name="methodology" id="mixed" value="mixed" checked>
+                            <label for="mixed">Mixed Methods</label>
+                        </div>
+                        <div class="radio-item">
+                            <input type="radio" name="methodology" id="review" value="review">
+                            <label for="review">Literature Review</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Keywords <span class="required">*</span></label>
+                    <div class="keywords-input" id="keywordsInput">
+                        <span class="keyword-tag">Digital Literacy <span class="keyword-remove" onclick="removeKeyword(this)">×</span></span>
+                        <span class="keyword-tag">Rural Education <span class="keyword-remove" onclick="removeKeyword(this)">×</span></span>
+                        <span class="keyword-tag">Cambodia <span class="keyword-remove" onclick="removeKeyword(this)">×</span></span>
+                        <input type="text" placeholder="Add keyword and press Enter" onkeypress="addKeyword(event)">
+                    </div>
+                    <p class="form-help">Add 3-8 keywords that describe your research.</p>
+                </div>
+            </div>
+
+            <div class="form-card">
+                <h2 class="form-card-title">📋 Publishing Options</h2>
+
+                <div class="license-info">
+                    <div class="license-icon">🔓</div>
+                    <div class="license-text">
+                        <h4>Open Access Publishing</h4>
+                        <p>All papers are published under Creative Commons Attribution 4.0 (CC BY 4.0) license to maximize impact for Cambodian education.</p>
+                    </div>
+                </div>
+
+                <div class="preprint-option">
+                    <input type="checkbox" id="preprintOption">
+                    <div class="preprint-text">
+                        <h4>Publish as Preprint First</h4>
+                        <p>Make your paper available immediately while undergoing peer review. Your preprint will be clearly labeled and can be updated once formally accepted.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="wizard-nav">
+                <button class="btn btn-outline-dark btn-lg" onclick="prevStep()">← Back</button>
+                <button class="btn btn-accent btn-lg" onclick="nextStep()">Review Submission →</button>
+            </div>
+        </div>
+
+        <!-- Step 3: Review -->
+        <div class="step-content" id="step3">
+            <div class="form-card">
+                <h2 class="form-card-title">✅ Review Your Submission</h2>
+                <p class="form-card-subtitle">Please verify all information before submitting</p>
+
+                <div class="review-section">
+                    <div class="review-label">Paper Title</div>
+                    <div class="review-value title">Digital Literacy Integration in Rural Cambodian Schools: A Mixed-Methods Study of Teacher Preparedness and Student Outcomes</div>
+                </div>
+
+                <div class="review-section">
+                    <div class="review-label">Authors</div>
+                    <div class="review-value">Dr. Sokha Chea (Royal University of Phnom Penh)</div>
+                </div>
+
+                <div class="review-section">
+                    <div class="review-label">Manuscript</div>
+                    <div class="review-value">digital_literacy_study.pdf (2.4 MB)</div>
+                </div>
+
+                <div class="review-section">
+                    <div class="review-label">Categories</div>
+                    <div class="review-tags">
+                        <span class="review-tag">EdTech</span>
+                        <span class="review-tag">Teacher Training</span>
+                    </div>
+                </div>
+
+                <div class="review-section">
+                    <div class="review-label">Methodology</div>
+                    <div class="review-value">Mixed Methods</div>
+                </div>
+
+                <div class="review-section">
+                    <div class="review-label">Keywords</div>
+                    <div class="review-tags">
+                        <span class="review-tag">Digital Literacy</span>
+                        <span class="review-tag">Rural Education</span>
+                        <span class="review-tag">Cambodia</span>
+                    </div>
+                </div>
+
+                <div class="review-section">
+                    <div class="review-label">Publishing Option</div>
+                    <div class="review-value">Standard Peer Review (No Preprint)</div>
+                </div>
+            </div>
+
+            <div class="form-card" style="background: #fef3c7; border-color: #fbbf24;">
+                <div style="display: flex; gap: 1rem; align-items: flex-start;">
+                    <span style="font-size: 1.5rem;">⚠️</span>
+                    <div>
+                        <h4 style="color: var(--warning); margin-bottom: 0.35rem;">Before You Submit</h4>
+                        <p style="font-size: 0.9rem; color: #92400e; margin-bottom: 0.75rem;">By submitting, you confirm that:</p>
+                        <ul style="font-size: 0.85rem; color: #92400e; padding-left: 1.25rem;">
+                            <li>This is original work and has not been published elsewhere</li>
+                            <li>All co-authors have approved this submission</li>
+                            <li>You agree to the CC BY 4.0 license terms</li>
+                            <li>You consent to peer review by qualified reviewers</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="wizard-nav">
+                <button class="btn btn-outline-dark btn-lg" onclick="prevStep()">← Back</button>
+                <button class="btn btn-success btn-lg" onclick="submitPaper()">✓ Submit for Review</button>
+            </div>
+        </div>
+
+        <!-- Step 4: Success -->
+        <div class="step-content" id="step4">
+            <div class="form-card success-card">
+                <div class="success-icon">✓</div>
+                <h2 class="success-title">Submission Received!</h2>
+                <p class="success-message">
+                    Your manuscript has been successfully submitted and is now in the peer review queue. You will receive email updates on its status.
+                </p>
+                <div class="paper-id-display">SD.2025.0043</div>
+                
+                <div style="background: var(--bg-warm); border-radius: 10px; padding: 1.25rem; margin-bottom: 2rem; text-align: left; max-width: 400px; margin-left: auto; margin-right: auto;">
+                    <h4 style="font-size: 0.95rem; color: var(--primary); margin-bottom: 0.75rem;">📋 What Happens Next?</h4>
+                    <ul style="font-size: 0.85rem; color: var(--text-muted); padding-left: 1.25rem;">
+                        <li style="margin-bottom: 0.5rem;">Editorial review (1-2 days)</li>
+                        <li style="margin-bottom: 0.5rem;">Peer review assignment (3-5 days)</li>
+                        <li style="margin-bottom: 0.5rem;">Review period (2-4 weeks)</li>
+                        <li>Decision notification via email</li>
+                    </ul>
+                </div>
+
+                <div class="success-actions">
+                    <a href="index.html" class="btn btn-outline-dark btn-lg">← Browse Papers</a>
+                    <a href="researcher-profile.html" class="btn btn-primary btn-lg">View My Submissions</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentStep = 1;
+        const totalSteps = 4;
+
+        function updateSteps() {
+            // Update step indicators
+            document.querySelectorAll('.step').forEach((step, index) => {
+                const stepNum = index + 1;
+                step.classList.remove('active', 'completed');
+                
+                if (stepNum < currentStep) {
+                    step.classList.add('completed');
+                    step.querySelector('.step-number').textContent = '✓';
+                } else if (stepNum === currentStep) {
+                    step.classList.add('active');
+                    step.querySelector('.step-number').textContent = stepNum;
+                } else {
+                    step.querySelector('.step-number').textContent = stepNum;
+                }
+            });
+
+            // Update content
+            document.querySelectorAll('.step-content').forEach((content, index) => {
+                content.classList.remove('active');
+                if (index + 1 === currentStep) {
+                    content.classList.add('active');
+                }
+            });
+
+            // Scroll to top
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function nextStep() {
+            if (currentStep < totalSteps) {
+                currentStep++;
+                updateSteps();
+            }
+        }
+
+        function prevStep() {
+            if (currentStep > 1) {
+                currentStep--;
+                updateSteps();
+            }
+        }
+
+        function submitPaper() {
+            currentStep = 4;
+            updateSteps();
+        }
+
+        // File Upload
+        const fileUpload = document.getElementById('fileUpload');
+        const manuscriptFile = document.getElementById('manuscriptFile');
+        const uploadedFile = document.getElementById('uploadedFile');
+        const templateChecker = document.getElementById('templateChecker');
+
+        fileUpload.addEventListener('click', () => manuscriptFile.click());
+
+        fileUpload.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            fileUpload.classList.add('dragover');
+        });
+
+        fileUpload.addEventListener('dragleave', () => {
+            fileUpload.classList.remove('dragover');
+        });
+
+        fileUpload.addEventListener('drop', (e) => {
+            e.preventDefault();
+            fileUpload.classList.remove('dragover');
+            const files = e.dataTransfer.files;
+            if (files.length) handleFile(files[0]);
+        });
+
+        manuscriptFile.addEventListener('change', (e) => {
+            if (e.target.files.length) handleFile(e.target.files[0]);
+        });
+
+        function handleFile(file) {
+            document.getElementById('fileName').textContent = file.name;
+            document.getElementById('fileSize').textContent = (file.size / (1024 * 1024)).toFixed(2) + ' MB';
+            fileUpload.style.display = 'none';
+            uploadedFile.style.display = 'flex';
+            templateChecker.style.display = 'flex';
+        }
+
+        function removeFile() {
+            fileUpload.style.display = 'block';
+            uploadedFile.style.display = 'none';
+            templateChecker.style.display = 'none';
+            manuscriptFile.value = '';
+        }
+
+        // Authors
+        function addAuthor() {
+            const authorsList = document.getElementById('authorsList');
+            const newEntry = document.createElement('div');
+            newEntry.className = 'author-entry';
+            newEntry.innerHTML = `
+                <input type="text" class="form-input" placeholder="Author name">
+                <input type="text" class="form-input" placeholder="Affiliation">
+                <input type="email" class="form-input" placeholder="Email">
+                <button type="button" class="btn-remove" onclick="this.parentElement.remove()">×</button>
+            `;
+            authorsList.appendChild(newEntry);
+        }
+
+        // Categories
+        function toggleCategory(element) {
+            element.classList.toggle('selected');
+        }
+
+        // Keywords
+        function addKeyword(event) {
+            if (event.key === 'Enter') {
+                event.preventDefault();
+                const input = event.target;
+                const value = input.value.trim();
+                if (value) {
+                    const tag = document.createElement('span');
+                    tag.className = 'keyword-tag';
+                    tag.innerHTML = `${value} <span class="keyword-remove" onclick="removeKeyword(this)">×</span>`;
+                    input.parentElement.insertBefore(tag, input);
+                    input.value = '';
+                }
+            }
+        }
+
+        function removeKeyword(element) {
+            element.parentElement.remove();
+        }
+
+        // Supplementary file upload
+        const suppUpload = document.getElementById('suppUpload');
+        const suppFile = document.getElementById('suppFile');
+        suppUpload.addEventListener('click', () => suppFile.click());
+    </script>
+</body>
+</html>

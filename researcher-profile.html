@@ -1,0 +1,1166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dr. Sokha Chea - Researcher Profile | Sala Digital Research</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Source+Sans+3:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #1a365d;
+            --primary-light: #2c5282;
+            --accent: #c6a962;
+            --accent-light: #d4bc7a;
+            --bg-cream: #faf8f5;
+            --bg-warm: #f5f1eb;
+            --text-dark: #1a1a1a;
+            --text-muted: #5a5a5a;
+            --text-light: #8a8a8a;
+            --border: #e8e4dd;
+            --white: #ffffff;
+            --success: #2d6a4f;
+            --warning: #b45309;
+            --danger: #dc2626;
+            --shadow-sm: 0 1px 3px rgba(26, 54, 93, 0.08);
+            --shadow-md: 0 4px 12px rgba(26, 54, 93, 0.1);
+            --shadow-lg: 0 8px 30px rgba(26, 54, 93, 0.12);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Source Sans 3', sans-serif;
+            background: var(--bg-cream);
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        /* Header */
+        .header {
+            background: var(--primary);
+            padding: 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: var(--shadow-md);
+        }
+
+        .header-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 3rem;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .logo-icon {
+            width: 42px;
+            height: 42px;
+            background: var(--accent);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+            color: var(--primary);
+            font-size: 1.25rem;
+        }
+
+        .logo-text {
+            color: var(--white);
+        }
+
+        .logo-text h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.35rem;
+            font-weight: 600;
+            letter-spacing: -0.02em;
+        }
+
+        .logo-text span {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            opacity: 0.7;
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .search-bar {
+            display: flex;
+            align-items: center;
+            background: rgba(255,255,255,0.1);
+            border-radius: 8px;
+            padding: 0.5rem 1rem;
+            width: 320px;
+            transition: all 0.3s ease;
+        }
+
+        .search-bar:focus-within {
+            background: rgba(255,255,255,0.15);
+            box-shadow: 0 0 0 2px var(--accent);
+        }
+
+        .search-bar input {
+            background: none;
+            border: none;
+            color: var(--white);
+            font-size: 0.9rem;
+            width: 100%;
+            outline: none;
+        }
+
+        .search-bar input::placeholder {
+            color: rgba(255,255,255,0.5);
+        }
+
+        .search-icon {
+            color: rgba(255,255,255,0.5);
+            margin-right: 0.5rem;
+        }
+
+        .btn {
+            padding: 0.6rem 1.25rem;
+            border-radius: 6px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            border: none;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 1px solid rgba(255,255,255,0.3);
+            color: var(--white);
+        }
+
+        .btn-outline:hover {
+            background: rgba(255,255,255,0.1);
+            border-color: rgba(255,255,255,0.5);
+        }
+
+        .btn-accent {
+            background: var(--accent);
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        .btn-accent:hover {
+            background: var(--accent-light);
+            transform: translateY(-1px);
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: var(--white);
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-light);
+        }
+
+        .btn-outline-dark {
+            background: transparent;
+            border: 1px solid var(--border);
+            color: var(--text-dark);
+        }
+
+        .btn-outline-dark:hover {
+            background: var(--bg-warm);
+        }
+
+        /* Navigation */
+        .main-nav {
+            display: flex;
+            gap: 0;
+            padding: 0 3rem;
+        }
+
+        .nav-item {
+            padding: 0.9rem 1.5rem;
+            color: rgba(255,255,255,0.7);
+            text-decoration: none;
+            font-size: 0.85rem;
+            font-weight: 500;
+            transition: all 0.2s ease;
+            border-bottom: 2px solid transparent;
+        }
+
+        .nav-item:hover {
+            color: var(--white);
+            background: rgba(255,255,255,0.05);
+        }
+
+        .nav-item.active {
+            color: var(--white);
+            border-bottom-color: var(--accent);
+        }
+
+        /* Profile Header */
+        .profile-header {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+            padding: 3rem;
+            color: var(--white);
+        }
+
+        .profile-header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            gap: 2rem;
+            align-items: flex-start;
+        }
+
+        .profile-avatar-large {
+            width: 140px;
+            height: 140px;
+            border-radius: 50%;
+            background: var(--accent);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            color: var(--primary);
+            font-weight: 600;
+            flex-shrink: 0;
+            border: 4px solid rgba(255,255,255,0.3);
+        }
+
+        .profile-info {
+            flex: 1;
+        }
+
+        .profile-name {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.25rem;
+            margin-bottom: 0.25rem;
+        }
+
+        .profile-title {
+            font-size: 1.1rem;
+            opacity: 0.85;
+            margin-bottom: 0.5rem;
+        }
+
+        .profile-affiliation {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.95rem;
+            opacity: 0.75;
+            margin-bottom: 1rem;
+        }
+
+        .profile-ids {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .profile-id {
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+            font-size: 0.85rem;
+            padding: 0.35rem 0.75rem;
+            background: rgba(255,255,255,0.1);
+            border-radius: 4px;
+        }
+
+        .profile-bio {
+            font-size: 0.95rem;
+            line-height: 1.6;
+            opacity: 0.9;
+            max-width: 700px;
+        }
+
+        .profile-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+            align-items: flex-end;
+        }
+
+        .profile-stats-header {
+            display: flex;
+            gap: 2rem;
+            text-align: center;
+        }
+
+        .stat-box {
+            text-align: center;
+        }
+
+        .stat-box-value {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.75rem;
+            font-weight: 600;
+        }
+
+        .stat-box-label {
+            font-size: 0.8rem;
+            opacity: 0.7;
+        }
+
+        /* Main Content */
+        .profile-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem 3rem;
+            display: grid;
+            grid-template-columns: 1fr 320px;
+            gap: 2rem;
+        }
+
+        /* Profile Tabs */
+        .profile-tabs {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .profile-tab {
+            padding: 0.75rem 1.25rem;
+            font-size: 0.9rem;
+            font-weight: 500;
+            border: none;
+            background: none;
+            cursor: pointer;
+            color: var(--text-muted);
+            transition: all 0.2s ease;
+            border-bottom: 2px solid transparent;
+            margin-bottom: -1px;
+        }
+
+        .profile-tab:hover {
+            color: var(--primary);
+        }
+
+        .profile-tab.active {
+            color: var(--primary);
+            border-bottom-color: var(--accent);
+        }
+
+        /* Publication List */
+        .publication-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .publication-card {
+            background: var(--white);
+            border-radius: 10px;
+            padding: 1.25rem;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--border);
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .publication-card:hover {
+            box-shadow: var(--shadow-md);
+            transform: translateX(4px);
+        }
+
+        .publication-year {
+            position: absolute;
+            left: -60px;
+            top: 1.25rem;
+            font-family: 'Playfair Display', serif;
+            font-size: 0.9rem;
+            color: var(--text-light);
+            width: 50px;
+            text-align: right;
+        }
+
+        .publication-badge {
+            display: inline-block;
+            padding: 0.15rem 0.5rem;
+            font-size: 0.65rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            border-radius: 3px;
+            margin-right: 0.5rem;
+        }
+
+        .badge-peer {
+            background: #d1fae5;
+            color: var(--success);
+        }
+
+        .badge-preprint {
+            background: #fef3c7;
+            color: var(--warning);
+        }
+
+        .publication-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.05rem;
+            color: var(--primary);
+            margin-bottom: 0.4rem;
+            line-height: 1.4;
+            cursor: pointer;
+        }
+
+        .publication-title:hover {
+            color: var(--primary-light);
+        }
+
+        .publication-authors {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-bottom: 0.5rem;
+        }
+
+        .publication-meta {
+            display: flex;
+            gap: 1rem;
+            font-size: 0.8rem;
+            color: var(--text-light);
+        }
+
+        .publication-meta span {
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+        }
+
+        /* Version History */
+        .version-list {
+            margin-top: 0.75rem;
+            padding-top: 0.75rem;
+            border-top: 1px dashed var(--border);
+        }
+
+        .version-item {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.4rem 0;
+            font-size: 0.8rem;
+        }
+
+        .version-badge {
+            padding: 0.15rem 0.4rem;
+            background: var(--bg-warm);
+            border-radius: 3px;
+            font-weight: 500;
+            color: var(--text-muted);
+        }
+
+        .version-date {
+            color: var(--text-light);
+        }
+
+        .version-link {
+            color: var(--primary-light);
+            text-decoration: none;
+            margin-left: auto;
+        }
+
+        .version-link:hover {
+            text-decoration: underline;
+        }
+
+        /* Sidebar */
+        .profile-sidebar {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .sidebar-card {
+            background: var(--white);
+            border-radius: 10px;
+            padding: 1.25rem;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--border);
+        }
+
+        .sidebar-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        /* Citation Stats */
+        .citation-chart {
+            display: flex;
+            align-items: flex-end;
+            gap: 0.35rem;
+            height: 80px;
+            margin-bottom: 1rem;
+        }
+
+        .chart-bar {
+            flex: 1;
+            background: var(--bg-warm);
+            border-radius: 3px 3px 0 0;
+            position: relative;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .chart-bar:hover {
+            background: var(--accent);
+        }
+
+        .chart-bar::after {
+            content: attr(data-year);
+            position: absolute;
+            bottom: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 0.65rem;
+            color: var(--text-light);
+        }
+
+        .citation-summary {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid var(--border);
+        }
+
+        .citation-stat {
+            text-align: center;
+        }
+
+        .citation-stat-value {
+            font-size: 1.35rem;
+            font-weight: 600;
+            color: var(--primary);
+        }
+
+        .citation-stat-label {
+            font-size: 0.75rem;
+            color: var(--text-light);
+        }
+
+        /* Research Interests */
+        .interest-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .interest-tag {
+            padding: 0.35rem 0.75rem;
+            background: var(--bg-warm);
+            border-radius: 20px;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            transition: all 0.2s ease;
+            cursor: pointer;
+        }
+
+        .interest-tag:hover {
+            background: var(--primary);
+            color: var(--white);
+        }
+
+        /* Co-authors */
+        .coauthor-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .coauthor-item {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .coauthor-avatar {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: var(--primary);
+            color: var(--white);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+
+        .coauthor-info h4 {
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: var(--text-dark);
+        }
+
+        .coauthor-info span {
+            font-size: 0.75rem;
+            color: var(--text-light);
+        }
+
+        .coauthor-papers {
+            margin-left: auto;
+            font-size: 0.75rem;
+            color: var(--text-light);
+            background: var(--bg-warm);
+            padding: 0.2rem 0.5rem;
+            border-radius: 10px;
+        }
+
+        /* Reading List */
+        .reading-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .reading-item {
+            display: flex;
+            gap: 0.75rem;
+            align-items: flex-start;
+        }
+
+        .reading-icon {
+            width: 32px;
+            height: 32px;
+            background: var(--bg-warm);
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .reading-info h4 {
+            font-size: 0.8rem;
+            font-weight: 500;
+            color: var(--primary);
+            line-height: 1.3;
+            margin-bottom: 0.15rem;
+        }
+
+        .reading-info span {
+            font-size: 0.7rem;
+            color: var(--text-light);
+        }
+
+        /* Export Citation Modal */
+        .cite-options {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .cite-option {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.75rem;
+            background: var(--bg-warm);
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .cite-option:hover {
+            background: var(--border);
+        }
+
+        .cite-option span {
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+
+        .cite-copy {
+            font-size: 0.75rem;
+            color: var(--primary-light);
+        }
+
+        /* Timeline styling for publications */
+        .publications-timeline {
+            position: relative;
+            padding-left: 70px;
+        }
+
+        .publications-timeline::before {
+            content: '';
+            position: absolute;
+            left: 50px;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: var(--border);
+        }
+
+        .year-marker {
+            position: relative;
+            margin: 1.5rem 0 1rem;
+        }
+
+        .year-marker::before {
+            content: '';
+            position: absolute;
+            left: -24px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 10px;
+            height: 10px;
+            background: var(--accent);
+            border-radius: 50%;
+        }
+
+        .year-marker h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.1rem;
+            color: var(--primary);
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .publication-card {
+            animation: fadeIn 0.4s ease forwards;
+        }
+
+        /* Responsive */
+        @media (max-width: 1100px) {
+            .profile-content {
+                grid-template-columns: 1fr;
+            }
+            .profile-sidebar {
+                display: grid;
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 900px) {
+            .header-top {
+                padding: 1rem 1.5rem;
+            }
+            .main-nav {
+                padding: 0 1rem;
+                overflow-x: auto;
+            }
+            .profile-header {
+                padding: 2rem 1.5rem;
+            }
+            .profile-header-content {
+                flex-direction: column;
+                align-items: center;
+                text-align: center;
+            }
+            .profile-actions {
+                align-items: center;
+            }
+            .profile-content {
+                padding: 1.5rem;
+            }
+            .profile-sidebar {
+                grid-template-columns: 1fr;
+            }
+            .publications-timeline {
+                padding-left: 0;
+            }
+            .publications-timeline::before {
+                display: none;
+            }
+            .publication-year {
+                position: static;
+                width: auto;
+                text-align: left;
+                margin-bottom: 0.5rem;
+            }
+            .year-marker::before {
+                display: none;
+            }
+            .search-bar {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-top">
+            <a href="index.html" class="logo" style="text-decoration: none;">
+                <div class="logo-icon">SD</div>
+                <div class="logo-text">
+                    <span>Ministry of Education, Youth and Sport</span>
+                    <h1>Sala Digital Research</h1>
+                </div>
+            </a>
+            <div class="header-actions">
+                <div class="search-bar">
+                    <span class="search-icon">🔍</span>
+                    <input type="text" placeholder="Search papers, authors, topics...">
+                </div>
+                <button class="btn btn-outline">Sign In</button>
+                <a href="submit-paper.html" class="btn btn-accent">✚ Submit Paper</a>
+            </div>
+        </div>
+        <nav class="main-nav">
+            <a href="index.html" class="nav-item">Discovery</a>
+            <a href="researcher-profile.html" class="nav-item active">My Dashboard</a>
+            <a href="#" class="nav-item">Digital Library</a>
+            <a href="funding-page.html" class="nav-item">Funding</a>
+            <a href="funding-page.html#competitions" class="nav-item">Competitions</a>
+            <a href="#" class="nav-item">About</a>
+        </nav>
+    </header>
+
+    <!-- Profile Header -->
+    <section class="profile-header">
+        <div class="profile-header-content">
+            <div class="profile-avatar-large">SC</div>
+            <div class="profile-info">
+                <h1 class="profile-name">Dr. Sokha Chea</h1>
+                <p class="profile-title">Associate Professor of Educational Technology</p>
+                <p class="profile-affiliation">
+                    <span>🏛️</span>
+                    Royal University of Phnom Penh • Faculty of Education
+                </p>
+                <div class="profile-ids">
+                    <span class="profile-id">
+                        <span>🆔</span> ORCID: 0000-0002-1234-5678
+                    </span>
+                    <span class="profile-id">
+                        <span>📧</span> sokha.chea@rupp.edu.kh
+                    </span>
+                </div>
+                <p class="profile-bio">
+                    Researcher specializing in educational technology integration, AI-assisted learning, and teacher professional development in Southeast Asian contexts. Focused on improving educational outcomes in rural Cambodia through innovative digital solutions.
+                </p>
+            </div>
+            <div class="profile-actions">
+                <div class="profile-stats-header">
+                    <div class="stat-box">
+                        <div class="stat-box-value">12</div>
+                        <div class="stat-box-label">Publications</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-box-value">156</div>
+                        <div class="stat-box-label">Citations</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-box-value">7</div>
+                        <div class="stat-box-label">h-index</div>
+                    </div>
+                </div>
+                <div style="display: flex; gap: 0.75rem; margin-top: 1rem;">
+                    <button class="btn btn-accent">➕ Follow</button>
+                    <button class="btn btn-outline">📧 Contact</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <div class="profile-content">
+        <main class="profile-main">
+            <!-- Tabs -->
+            <div class="profile-tabs">
+                <button class="profile-tab active">Publications (12)</button>
+                <button class="profile-tab">Preprints (3)</button>
+                <button class="profile-tab">Datasets</button>
+                <button class="profile-tab">Funding</button>
+            </div>
+
+            <!-- Publications Timeline -->
+            <div class="publications-timeline">
+                <!-- 2025 -->
+                <div class="year-marker">
+                    <h3>2025</h3>
+                </div>
+                
+                <div class="publication-card">
+                    <span class="publication-badge badge-peer">Peer-Reviewed</span>
+                    <h4 class="publication-title">Implementing AI-Assisted Learning in Rural Cambodian Schools: Challenges and Opportunities</h4>
+                    <p class="publication-authors"><strong>Sokha Chea</strong>, Bopha Keo, Dara Pich</p>
+                    <div class="publication-meta">
+                        <span>📅 Jan 18, 2025</span>
+                        <span>🔗 12 citations</span>
+                        <span>👁️ 847 views</span>
+                        <span>📥 234 downloads</span>
+                    </div>
+                    <div class="version-list">
+                        <div class="version-item">
+                            <span class="version-badge">v2</span>
+                            <span class="version-date">Jan 18, 2025</span>
+                            <span style="color: var(--text-muted); font-size: 0.8rem;">Updated methodology section</span>
+                            <a href="#" class="version-link">View</a>
+                        </div>
+                        <div class="version-item">
+                            <span class="version-badge">v1</span>
+                            <span class="version-date">Dec 5, 2024</span>
+                            <span style="color: var(--text-muted); font-size: 0.8rem;">Initial submission</span>
+                            <a href="#" class="version-link">View</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="publication-card">
+                    <span class="publication-badge badge-preprint">Preprint</span>
+                    <h4 class="publication-title">Digital Literacy Framework for Cambodian Primary School Teachers: A Validation Study</h4>
+                    <p class="publication-authors"><strong>Sokha Chea</strong>, Visal Meas</p>
+                    <div class="publication-meta">
+                        <span>📅 Jan 8, 2025</span>
+                        <span>🔗 3 citations</span>
+                        <span>👁️ 412 views</span>
+                        <span>📥 89 downloads</span>
+                    </div>
+                </div>
+
+                <!-- 2024 -->
+                <div class="year-marker">
+                    <h3>2024</h3>
+                </div>
+
+                <div class="publication-card">
+                    <span class="publication-badge badge-peer">Peer-Reviewed</span>
+                    <h4 class="publication-title">Teacher Perceptions of Technology Integration: A Mixed-Methods Study in Phnom Penh Schools</h4>
+                    <p class="publication-authors"><strong>Sokha Chea</strong>, Channary Sok, Piseth Heng</p>
+                    <div class="publication-meta">
+                        <span>📅 Oct 15, 2024</span>
+                        <span>🔗 28 citations</span>
+                        <span>👁️ 1,523 views</span>
+                        <span>📥 412 downloads</span>
+                    </div>
+                </div>
+
+                <div class="publication-card">
+                    <span class="publication-badge badge-peer">Peer-Reviewed</span>
+                    <h4 class="publication-title">Mobile Learning Solutions for Low-Bandwidth Environments: Lessons from Rural Cambodia</h4>
+                    <p class="publication-authors"><strong>Sokha Chea</strong>, Kosal Tan</p>
+                    <div class="publication-meta">
+                        <span>📅 Jul 22, 2024</span>
+                        <span>🔗 45 citations</span>
+                        <span>👁️ 2,341 views</span>
+                        <span>📥 678 downloads</span>
+                    </div>
+                </div>
+
+                <div class="publication-card">
+                    <span class="publication-badge badge-peer">Peer-Reviewed</span>
+                    <h4 class="publication-title">Evaluating the Effectiveness of Blended Learning in Cambodian Higher Education</h4>
+                    <p class="publication-authors">Bopha Keo, <strong>Sokha Chea</strong></p>
+                    <div class="publication-meta">
+                        <span>📅 Mar 10, 2024</span>
+                        <span>🔗 19 citations</span>
+                        <span>👁️ 987 views</span>
+                        <span>📥 245 downloads</span>
+                    </div>
+                </div>
+
+                <!-- 2023 -->
+                <div class="year-marker">
+                    <h3>2023</h3>
+                </div>
+
+                <div class="publication-card">
+                    <span class="publication-badge badge-peer">Peer-Reviewed</span>
+                    <h4 class="publication-title">Barriers to Technology Adoption in Cambodian Classrooms: A Systematic Review</h4>
+                    <p class="publication-authors"><strong>Sokha Chea</strong>, Srey Neang</p>
+                    <div class="publication-meta">
+                        <span>📅 Nov 8, 2023</span>
+                        <span>🔗 52 citations</span>
+                        <span>👁️ 3,245 views</span>
+                        <span>📥 892 downloads</span>
+                    </div>
+                </div>
+
+                <div class="publication-card">
+                    <span class="publication-badge badge-peer">Peer-Reviewed</span>
+                    <h4 class="publication-title">Professional Development Needs of Rural Teachers: Evidence from Battambang Province</h4>
+                    <p class="publication-authors"><strong>Sokha Chea</strong>, Dara Pich, Rithy Chhum</p>
+                    <div class="publication-meta">
+                        <span>📅 May 20, 2023</span>
+                        <span>🔗 31 citations</span>
+                        <span>👁️ 1,876 views</span>
+                        <span>📥 523 downloads</span>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Sidebar -->
+        <aside class="profile-sidebar">
+            <!-- Citation Stats -->
+            <div class="sidebar-card">
+                <h3 class="sidebar-title">📊 Citation Metrics</h3>
+                <div class="citation-chart">
+                    <div class="chart-bar" style="height: 15%;" data-year="'20"></div>
+                    <div class="chart-bar" style="height: 25%;" data-year="'21"></div>
+                    <div class="chart-bar" style="height: 40%;" data-year="'22"></div>
+                    <div class="chart-bar" style="height: 65%;" data-year="'23"></div>
+                    <div class="chart-bar" style="height: 85%;" data-year="'24"></div>
+                    <div class="chart-bar" style="height: 45%;" data-year="'25"></div>
+                </div>
+                <div class="citation-summary">
+                    <div class="citation-stat">
+                        <div class="citation-stat-value">156</div>
+                        <div class="citation-stat-label">Total Citations</div>
+                    </div>
+                    <div class="citation-stat">
+                        <div class="citation-stat-value">7</div>
+                        <div class="citation-stat-label">h-index</div>
+                    </div>
+                    <div class="citation-stat">
+                        <div class="citation-stat-value">5</div>
+                        <div class="citation-stat-label">i10-index</div>
+                    </div>
+                    <div class="citation-stat">
+                        <div class="citation-stat-value">48</div>
+                        <div class="citation-stat-label">Citations (2024)</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Research Interests -->
+            <div class="sidebar-card">
+                <h3 class="sidebar-title">🔬 Research Interests</h3>
+                <div class="interest-tags">
+                    <span class="interest-tag">Educational Technology</span>
+                    <span class="interest-tag">AI in Education</span>
+                    <span class="interest-tag">Teacher Training</span>
+                    <span class="interest-tag">Mobile Learning</span>
+                    <span class="interest-tag">Rural Education</span>
+                    <span class="interest-tag">Digital Literacy</span>
+                    <span class="interest-tag">Blended Learning</span>
+                    <span class="interest-tag">EdTech Policy</span>
+                </div>
+            </div>
+
+            <!-- Co-authors -->
+            <div class="sidebar-card">
+                <h3 class="sidebar-title">👥 Frequent Co-authors</h3>
+                <div class="coauthor-list">
+                    <div class="coauthor-item">
+                        <div class="coauthor-avatar">BK</div>
+                        <div class="coauthor-info">
+                            <h4>Bopha Keo</h4>
+                            <span>RUPP</span>
+                        </div>
+                        <span class="coauthor-papers">4 papers</span>
+                    </div>
+                    <div class="coauthor-item">
+                        <div class="coauthor-avatar">DP</div>
+                        <div class="coauthor-info">
+                            <h4>Dara Pich</h4>
+                            <span>RUPP</span>
+                        </div>
+                        <span class="coauthor-papers">3 papers</span>
+                    </div>
+                    <div class="coauthor-item">
+                        <div class="coauthor-avatar">VM</div>
+                        <div class="coauthor-info">
+                            <h4>Visal Meas</h4>
+                            <span>NIE</span>
+                        </div>
+                        <span class="coauthor-papers">2 papers</span>
+                    </div>
+                    <div class="coauthor-item">
+                        <div class="coauthor-avatar">KT</div>
+                        <div class="coauthor-info">
+                            <h4>Kosal Tan</h4>
+                            <span>CDRI</span>
+                        </div>
+                        <span class="coauthor-papers">2 papers</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Export Citations -->
+            <div class="sidebar-card">
+                <h3 class="sidebar-title">📋 Export Citations</h3>
+                <div class="cite-options">
+                    <div class="cite-option">
+                        <span>APA Format</span>
+                        <span class="cite-copy">Copy</span>
+                    </div>
+                    <div class="cite-option">
+                        <span>MLA Format</span>
+                        <span class="cite-copy">Copy</span>
+                    </div>
+                    <div class="cite-option">
+                        <span>Chicago Format</span>
+                        <span class="cite-copy">Copy</span>
+                    </div>
+                    <div class="cite-option">
+                        <span>BibTeX</span>
+                        <span class="cite-copy">Copy</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Reading List -->
+            <div class="sidebar-card">
+                <h3 class="sidebar-title">📚 Reading Lists</h3>
+                <div class="reading-list">
+                    <div class="reading-item">
+                        <div class="reading-icon">📁</div>
+                        <div class="reading-info">
+                            <h4>AI & Machine Learning in Education</h4>
+                            <span>18 papers • Updated Jan 15</span>
+                        </div>
+                    </div>
+                    <div class="reading-item">
+                        <div class="reading-icon">📁</div>
+                        <div class="reading-info">
+                            <h4>Teacher Professional Development</h4>
+                            <span>24 papers • Updated Jan 10</span>
+                        </div>
+                    </div>
+                    <div class="reading-item">
+                        <div class="reading-icon">📁</div>
+                        <div class="reading-info">
+                            <h4>Southeast Asian Education Research</h4>
+                            <span>12 papers • Updated Dec 28</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </aside>
+    </div>
+
+    <script>
+        // Tab switching
+        document.querySelectorAll('.profile-tab').forEach(tab => {
+            tab.addEventListener('click', function() {
+                document.querySelectorAll('.profile-tab').forEach(t => t.classList.remove('active'));
+                this.classList.add('active');
+            });
+        });
+    </script>
+</body>
+</html>

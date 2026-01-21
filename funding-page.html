@@ -1,0 +1,1204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Funding - Sala Digital Research Portal</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Source+Sans+3:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #1a365d;
+            --primary-light: #2c5282;
+            --accent: #c6a962;
+            --accent-light: #d4bc7a;
+            --bg-cream: #faf8f5;
+            --bg-warm: #f5f1eb;
+            --text-dark: #1a1a1a;
+            --text-muted: #5a5a5a;
+            --text-light: #8a8a8a;
+            --border: #e8e4dd;
+            --white: #ffffff;
+            --success: #2d6a4f;
+            --warning: #b45309;
+            --danger: #dc2626;
+            --shadow-sm: 0 1px 3px rgba(26, 54, 93, 0.08);
+            --shadow-md: 0 4px 12px rgba(26, 54, 93, 0.1);
+            --shadow-lg: 0 8px 30px rgba(26, 54, 93, 0.12);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Source Sans 3', sans-serif;
+            background: var(--bg-cream);
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        /* Header */
+        .header {
+            background: var(--primary);
+            padding: 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: var(--shadow-md);
+        }
+
+        .header-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 3rem;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .logo-icon {
+            width: 42px;
+            height: 42px;
+            background: var(--accent);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+            color: var(--primary);
+            font-size: 1.25rem;
+        }
+
+        .logo-text {
+            color: var(--white);
+        }
+
+        .logo-text h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.35rem;
+            font-weight: 600;
+            letter-spacing: -0.02em;
+        }
+
+        .logo-text span {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            opacity: 0.7;
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .search-bar {
+            display: flex;
+            align-items: center;
+            background: rgba(255,255,255,0.1);
+            border-radius: 8px;
+            padding: 0.5rem 1rem;
+            width: 320px;
+            transition: all 0.3s ease;
+        }
+
+        .search-bar:focus-within {
+            background: rgba(255,255,255,0.15);
+            box-shadow: 0 0 0 2px var(--accent);
+        }
+
+        .search-bar input {
+            background: none;
+            border: none;
+            color: var(--white);
+            font-size: 0.9rem;
+            width: 100%;
+            outline: none;
+        }
+
+        .search-bar input::placeholder {
+            color: rgba(255,255,255,0.5);
+        }
+
+        .search-icon {
+            color: rgba(255,255,255,0.5);
+            margin-right: 0.5rem;
+        }
+
+        .btn {
+            padding: 0.6rem 1.25rem;
+            border-radius: 6px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            border: none;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 1px solid rgba(255,255,255,0.3);
+            color: var(--white);
+        }
+
+        .btn-outline:hover {
+            background: rgba(255,255,255,0.1);
+            border-color: rgba(255,255,255,0.5);
+        }
+
+        .btn-accent {
+            background: var(--accent);
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        .btn-accent:hover {
+            background: var(--accent-light);
+            transform: translateY(-1px);
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: var(--white);
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-light);
+        }
+
+        .btn-success {
+            background: var(--success);
+            color: var(--white);
+        }
+
+        .btn-success:hover {
+            background: #236b4a;
+        }
+
+        .btn-outline-dark {
+            background: transparent;
+            border: 1px solid var(--border);
+            color: var(--text-dark);
+        }
+
+        .btn-outline-dark:hover {
+            background: var(--bg-warm);
+        }
+
+        /* Navigation */
+        .main-nav {
+            display: flex;
+            gap: 0;
+            padding: 0 3rem;
+        }
+
+        .nav-item {
+            padding: 0.9rem 1.5rem;
+            color: rgba(255,255,255,0.7);
+            text-decoration: none;
+            font-size: 0.85rem;
+            font-weight: 500;
+            transition: all 0.2s ease;
+            border-bottom: 2px solid transparent;
+        }
+
+        .nav-item:hover {
+            color: var(--white);
+            background: rgba(255,255,255,0.05);
+        }
+
+        .nav-item.active {
+            color: var(--white);
+            border-bottom-color: var(--accent);
+        }
+
+        /* Page Hero */
+        .page-hero {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+            padding: 3rem;
+            color: var(--white);
+        }
+
+        .hero-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .hero-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .hero-subtitle {
+            font-size: 1.1rem;
+            opacity: 0.85;
+            max-width: 600px;
+        }
+
+        .hero-stats {
+            display: flex;
+            gap: 3rem;
+            margin-top: 2rem;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .hero-stat {
+            text-align: center;
+        }
+
+        .hero-stat-value {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            font-weight: 600;
+        }
+
+        .hero-stat-label {
+            font-size: 0.85rem;
+            opacity: 0.7;
+        }
+
+        /* Main Content */
+        .main-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem 3rem;
+        }
+
+        /* Tabs */
+        .funding-tabs {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 2rem;
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 0;
+        }
+
+        .funding-tab {
+            padding: 1rem 1.5rem;
+            font-size: 0.95rem;
+            font-weight: 500;
+            border: none;
+            background: none;
+            cursor: pointer;
+            color: var(--text-muted);
+            transition: all 0.2s ease;
+            border-bottom: 2px solid transparent;
+            margin-bottom: -1px;
+        }
+
+        .funding-tab:hover {
+            color: var(--primary);
+        }
+
+        .funding-tab.active {
+            color: var(--primary);
+            border-bottom-color: var(--accent);
+        }
+
+        /* Section Headers */
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            color: var(--primary);
+        }
+
+        /* Grant Cards */
+        .grants-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+        }
+
+        .grant-card {
+            background: var(--white);
+            border-radius: 12px;
+            padding: 1.5rem;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--border);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .grant-card:hover {
+            box-shadow: var(--shadow-md);
+            transform: translateY(-3px);
+        }
+
+        .grant-badge {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            padding: 0.25rem 0.75rem;
+            font-size: 0.7rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            border-radius: 4px;
+        }
+
+        .badge-open {
+            background: #d1fae5;
+            color: var(--success);
+        }
+
+        .badge-closing {
+            background: #fef3c7;
+            color: var(--warning);
+        }
+
+        .badge-closed {
+            background: #fee2e2;
+            color: var(--danger);
+        }
+
+        .grant-sponsor {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 1rem;
+        }
+
+        .sponsor-logo {
+            width: 48px;
+            height: 48px;
+            border-radius: 8px;
+            background: var(--bg-warm);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
+        }
+
+        .sponsor-info h4 {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+
+        .sponsor-info span {
+            font-size: 0.75rem;
+            color: var(--text-light);
+        }
+
+        .grant-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.15rem;
+            color: var(--primary);
+            margin-bottom: 0.75rem;
+            line-height: 1.4;
+        }
+
+        .grant-description {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            margin-bottom: 1rem;
+            line-height: 1.5;
+        }
+
+        .grant-details {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.75rem;
+            padding: 1rem 0;
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+            margin-bottom: 1rem;
+        }
+
+        .grant-detail {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .grant-detail-label {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--text-light);
+            margin-bottom: 0.2rem;
+        }
+
+        .grant-detail-value {
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--text-dark);
+        }
+
+        .grant-detail-value.amount {
+            color: var(--success);
+        }
+
+        .grant-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .grant-tag {
+            padding: 0.2rem 0.6rem;
+            background: var(--bg-warm);
+            border-radius: 4px;
+            font-size: 0.75rem;
+            color: var(--text-muted);
+        }
+
+        .grant-actions {
+            display: flex;
+            gap: 0.75rem;
+        }
+
+        .grant-actions .btn {
+            flex: 1;
+            justify-content: center;
+        }
+
+        /* Competition Cards */
+        .competition-card {
+            background: var(--white);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--border);
+            transition: all 0.3s ease;
+        }
+
+        .competition-card:hover {
+            box-shadow: var(--shadow-md);
+            transform: translateY(-3px);
+        }
+
+        .competition-banner {
+            height: 120px;
+            background: linear-gradient(135deg, var(--accent) 0%, #e8d5a3 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .competition-banner-icon {
+            font-size: 3rem;
+        }
+
+        .competition-prize {
+            position: absolute;
+            bottom: -15px;
+            right: 1rem;
+            background: var(--success);
+            color: var(--white);
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            box-shadow: var(--shadow-md);
+        }
+
+        .competition-content {
+            padding: 1.5rem;
+            padding-top: 1.75rem;
+        }
+
+        .competition-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.15rem;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .competition-organizer {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-bottom: 1rem;
+        }
+
+        .competition-timeline {
+            display: flex;
+            justify-content: space-between;
+            padding: 1rem;
+            background: var(--bg-warm);
+            border-radius: 8px;
+            margin-bottom: 1rem;
+        }
+
+        .timeline-item {
+            text-align: center;
+        }
+
+        .timeline-label {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            color: var(--text-light);
+            margin-bottom: 0.25rem;
+        }
+
+        .timeline-value {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--text-dark);
+        }
+
+        /* Crowdfunding Section */
+        .crowdfund-card {
+            background: var(--white);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--border);
+            transition: all 0.3s ease;
+        }
+
+        .crowdfund-card:hover {
+            box-shadow: var(--shadow-md);
+            transform: translateY(-3px);
+        }
+
+        .crowdfund-header {
+            padding: 1.5rem;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .crowdfund-researcher {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 1rem;
+        }
+
+        .researcher-avatar {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: var(--primary);
+            color: var(--white);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Playfair Display', serif;
+            font-weight: 600;
+        }
+
+        .researcher-info h4 {
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        .researcher-info span {
+            font-size: 0.8rem;
+            color: var(--text-light);
+        }
+
+        .crowdfund-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.1rem;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+            line-height: 1.4;
+        }
+
+        .crowdfund-description {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            line-height: 1.5;
+        }
+
+        .crowdfund-progress {
+            padding: 1.5rem;
+        }
+
+        .progress-stats {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.75rem;
+        }
+
+        .progress-raised {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: var(--success);
+        }
+
+        .progress-goal {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
+        .progress-bar-container {
+            height: 10px;
+            background: var(--bg-warm);
+            border-radius: 5px;
+            overflow: hidden;
+            margin-bottom: 1rem;
+        }
+
+        .progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, var(--success) 0%, #4ade80 100%);
+            border-radius: 5px;
+            transition: width 0.5s ease;
+        }
+
+        .progress-meta {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        .crowdfund-actions {
+            padding: 0 1.5rem 1.5rem;
+            display: flex;
+            gap: 0.75rem;
+        }
+
+        .crowdfund-actions .btn {
+            flex: 1;
+            justify-content: center;
+        }
+
+        /* My Applications Panel */
+        .applications-panel {
+            background: var(--white);
+            border-radius: 12px;
+            padding: 1.5rem;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--border);
+            margin-bottom: 2rem;
+        }
+
+        .application-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .application-item:last-child {
+            border-bottom: none;
+            padding-bottom: 0;
+        }
+
+        .application-item:first-child {
+            padding-top: 0;
+        }
+
+        .application-status {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            flex-shrink: 0;
+        }
+
+        .status-pending {
+            background: var(--warning);
+        }
+
+        .status-approved {
+            background: var(--success);
+        }
+
+        .status-rejected {
+            background: var(--danger);
+        }
+
+        .application-info {
+            flex: 1;
+        }
+
+        .application-info h4 {
+            font-size: 0.9rem;
+            font-weight: 500;
+            margin-bottom: 0.2rem;
+        }
+
+        .application-info span {
+            font-size: 0.8rem;
+            color: var(--text-light);
+        }
+
+        .application-amount {
+            font-weight: 600;
+            color: var(--text-dark);
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .grant-card, .competition-card, .crowdfund-card {
+            animation: fadeIn 0.4s ease forwards;
+        }
+
+        /* Responsive */
+        @media (max-width: 900px) {
+            .header-top {
+                padding: 1rem 1.5rem;
+            }
+            .main-nav {
+                padding: 0 1rem;
+                overflow-x: auto;
+            }
+            .page-hero {
+                padding: 2rem 1.5rem;
+            }
+            .hero-title {
+                font-size: 1.75rem;
+            }
+            .hero-stats {
+                gap: 1.5rem;
+            }
+            .main-content {
+                padding: 1.5rem;
+            }
+            .grants-grid {
+                grid-template-columns: 1fr;
+            }
+            .search-bar {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-top">
+            <a href="index.html" class="logo" style="text-decoration: none;">
+                <div class="logo-icon">SD</div>
+                <div class="logo-text">
+                    <span>Ministry of Education, Youth and Sport</span>
+                    <h1>Sala Digital Research</h1>
+                </div>
+            </a>
+            <div class="header-actions">
+                <div class="search-bar">
+                    <span class="search-icon">🔍</span>
+                    <input type="text" placeholder="Search funding opportunities...">
+                </div>
+                <button class="btn btn-outline">Sign In</button>
+                <a href="submit-paper.html" class="btn btn-accent">✚ Submit Paper</a>
+            </div>
+        </div>
+        <nav class="main-nav">
+            <a href="index.html" class="nav-item">Discovery</a>
+            <a href="researcher-profile.html" class="nav-item">My Dashboard</a>
+            <a href="#" class="nav-item">Digital Library</a>
+            <a href="funding-page.html" class="nav-item active">Funding</a>
+            <a href="funding-page.html#competitions" class="nav-item">Competitions</a>
+            <a href="#" class="nav-item">About</a>
+        </nav>
+    </header>
+
+    <!-- Page Hero -->
+    <section class="page-hero">
+        <div class="hero-content">
+            <h1 class="hero-title">Research Funding</h1>
+            <p class="hero-subtitle">Discover grants, competitions, and crowdfunding opportunities to support your educational research in Cambodia.</p>
+            <div class="hero-stats">
+                <div class="hero-stat">
+                    <div class="hero-stat-value">$125K</div>
+                    <div class="hero-stat-label">Available Funding</div>
+                </div>
+                <div class="hero-stat">
+                    <div class="hero-stat-value">24</div>
+                    <div class="hero-stat-label">Open Grants</div>
+                </div>
+                <div class="hero-stat">
+                    <div class="hero-stat-value">8</div>
+                    <div class="hero-stat-label">Active Competitions</div>
+                </div>
+                <div class="hero-stat">
+                    <div class="hero-stat-value">156</div>
+                    <div class="hero-stat-label">Funded Projects</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Tabs -->
+        <div class="funding-tabs">
+            <button class="funding-tab active">All Opportunities</button>
+            <button class="funding-tab">Grants</button>
+            <button class="funding-tab">Competitions</button>
+            <button class="funding-tab">Crowdfunding</button>
+            <button class="funding-tab">My Applications</button>
+        </div>
+
+        <!-- My Applications Summary -->
+        <div class="applications-panel">
+            <div class="section-header">
+                <h3 class="section-title">📋 My Applications</h3>
+                <button class="btn btn-outline-dark">View All</button>
+            </div>
+            <div class="application-item">
+                <div class="application-status status-pending"></div>
+                <div class="application-info">
+                    <h4>STEM Education Research Grant</h4>
+                    <span>MoEYS • Submitted Jan 15, 2025</span>
+                </div>
+                <div class="application-amount">$5,000</div>
+            </div>
+            <div class="application-item">
+                <div class="application-status status-approved"></div>
+                <div class="application-info">
+                    <h4>Digital Inclusion Study Grant</h4>
+                    <span>UNICEF • Approved Dec 20, 2024</span>
+                </div>
+                <div class="application-amount">$8,000</div>
+            </div>
+            <div class="application-item">
+                <div class="application-status status-rejected"></div>
+                <div class="application-info">
+                    <h4>Teacher Training Initiative</h4>
+                    <span>World Bank • Dec 5, 2024</span>
+                </div>
+                <div class="application-amount">$12,000</div>
+            </div>
+        </div>
+
+        <!-- Grants Section -->
+        <section>
+            <div class="section-header">
+                <h3 class="section-title">💰 Available Grants</h3>
+                <button class="btn btn-outline-dark">Filter & Sort</button>
+            </div>
+            <div class="grants-grid">
+                <!-- Grant 1 -->
+                <div class="grant-card">
+                    <span class="grant-badge badge-open">Open</span>
+                    <div class="grant-sponsor">
+                        <div class="sponsor-logo">🏛️</div>
+                        <div class="sponsor-info">
+                            <h4>Ministry of Education</h4>
+                            <span>Government of Cambodia</span>
+                        </div>
+                    </div>
+                    <h3 class="grant-title">STEM Education Research Grant 2025</h3>
+                    <p class="grant-description">Supporting innovative research on STEM teaching methodologies, curriculum development, and student outcomes in Cambodian schools.</p>
+                    <div class="grant-details">
+                        <div class="grant-detail">
+                            <span class="grant-detail-label">Funding Amount</span>
+                            <span class="grant-detail-value amount">$3,000 - $5,000</span>
+                        </div>
+                        <div class="grant-detail">
+                            <span class="grant-detail-label">Deadline</span>
+                            <span class="grant-detail-value">Feb 15, 2025</span>
+                        </div>
+                        <div class="grant-detail">
+                            <span class="grant-detail-label">Duration</span>
+                            <span class="grant-detail-value">6-12 months</span>
+                        </div>
+                        <div class="grant-detail">
+                            <span class="grant-detail-label">Eligibility</span>
+                            <span class="grant-detail-value">All Researchers</span>
+                        </div>
+                    </div>
+                    <div class="grant-tags">
+                        <span class="grant-tag">STEM</span>
+                        <span class="grant-tag">Curriculum</span>
+                        <span class="grant-tag">K-12</span>
+                    </div>
+                    <div class="grant-actions">
+                        <button class="btn btn-outline-dark">Learn More</button>
+                        <button class="btn btn-accent">Apply Now</button>
+                    </div>
+                </div>
+
+                <!-- Grant 2 -->
+                <div class="grant-card">
+                    <span class="grant-badge badge-closing">Closing Soon</span>
+                    <div class="grant-sponsor">
+                        <div class="sponsor-logo">🌍</div>
+                        <div class="sponsor-info">
+                            <h4>World Bank</h4>
+                            <span>International Organization</span>
+                        </div>
+                    </div>
+                    <h3 class="grant-title">Rural Education Initiative Grant</h3>
+                    <p class="grant-description">Funding field research examining educational access, quality, and outcomes in Cambodia's rural and remote communities.</p>
+                    <div class="grant-details">
+                        <div class="grant-detail">
+                            <span class="grant-detail-label">Funding Amount</span>
+                            <span class="grant-detail-value amount">$10,000 - $15,000</span>
+                        </div>
+                        <div class="grant-detail">
+                            <span class="grant-detail-label">Deadline</span>
+                            <span class="grant-detail-value">Jan 31, 2025</span>
+                        </div>
+                        <div class="grant-detail">
+                            <span class="grant-detail-label">Duration</span>
+                            <span class="grant-detail-value">12-18 months</span>
+                        </div>
+                        <div class="grant-detail">
+                            <span class="grant-detail-label">Eligibility</span>
+                            <span class="grant-detail-value">PhD / Institution</span>
+                        </div>
+                    </div>
+                    <div class="grant-tags">
+                        <span class="grant-tag">Rural Education</span>
+                        <span class="grant-tag">Access</span>
+                        <span class="grant-tag">Equity</span>
+                    </div>
+                    <div class="grant-actions">
+                        <button class="btn btn-outline-dark">Learn More</button>
+                        <button class="btn btn-accent">Apply Now</button>
+                    </div>
+                </div>
+
+                <!-- Grant 3 -->
+                <div class="grant-card">
+                    <span class="grant-badge badge-open">Open</span>
+                    <div class="grant-sponsor">
+                        <div class="sponsor-logo">🦋</div>
+                        <div class="sponsor-info">
+                            <h4>UNICEF Cambodia</h4>
+                            <span>International Organization</span>
+                        </div>
+                    </div>
+                    <h3 class="grant-title">Early Childhood Development Research Award</h3>
+                    <p class="grant-description">Supporting research on early childhood education, nutrition, and development programs for children aged 0-6 in Cambodia.</p>
+                    <div class="grant-details">
+                        <div class="grant-detail">
+                            <span class="grant-detail-label">Funding Amount</span>
+                            <span class="grant-detail-value amount">$5,000 - $8,000</span>
+                        </div>
+                        <div class="grant-detail">
+                            <span class="grant-detail-label">Deadline</span>
+                            <span class="grant-detail-value">Mar 1, 2025</span>
+                        </div>
+                        <div class="grant-detail">
+                            <span class="grant-detail-label">Duration</span>
+                            <span class="grant-detail-value">6-12 months</span>
+                        </div>
+                        <div class="grant-detail">
+                            <span class="grant-detail-label">Eligibility</span>
+                            <span class="grant-detail-value">All Researchers</span>
+                        </div>
+                    </div>
+                    <div class="grant-tags">
+                        <span class="grant-tag">Early Childhood</span>
+                        <span class="grant-tag">Development</span>
+                    </div>
+                    <div class="grant-actions">
+                        <button class="btn btn-outline-dark">Learn More</button>
+                        <button class="btn btn-accent">Apply Now</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Competitions Section -->
+        <section>
+            <div class="section-header">
+                <h3 class="section-title">🏆 Research Competitions</h3>
+                <button class="btn btn-outline-dark">View All</button>
+            </div>
+            <div class="grants-grid">
+                <!-- Competition 1 -->
+                <div class="competition-card">
+                    <div class="competition-banner">
+                        <span class="competition-banner-icon">🎓</span>
+                        <div class="competition-prize">$3,000 Prize</div>
+                    </div>
+                    <div class="competition-content">
+                        <h3 class="competition-title">National EdTech Innovation Challenge 2025</h3>
+                        <p class="competition-organizer">Organized by MoEYS & KOOMPI</p>
+                        <div class="competition-timeline">
+                            <div class="timeline-item">
+                                <div class="timeline-label">Registration</div>
+                                <div class="timeline-value">Jan 1 - Feb 28</div>
+                            </div>
+                            <div class="timeline-item">
+                                <div class="timeline-label">Submission</div>
+                                <div class="timeline-value">Mar 15</div>
+                            </div>
+                            <div class="timeline-item">
+                                <div class="timeline-label">Finals</div>
+                                <div class="timeline-value">Apr 20</div>
+                            </div>
+                        </div>
+                        <div class="grant-actions">
+                            <button class="btn btn-outline-dark">Details</button>
+                            <button class="btn btn-accent">Register</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Competition 2 -->
+                <div class="competition-card">
+                    <div class="competition-banner" style="background: linear-gradient(135deg, #2d6a4f 0%, #4ade80 100%);">
+                        <span class="competition-banner-icon">📊</span>
+                        <div class="competition-prize">$2,500 Prize</div>
+                    </div>
+                    <div class="competition-content">
+                        <h3 class="competition-title">Education Data Analysis Competition</h3>
+                        <p class="competition-organizer">Organized by Cambodia Development Resource Institute</p>
+                        <div class="competition-timeline">
+                            <div class="timeline-item">
+                                <div class="timeline-label">Registration</div>
+                                <div class="timeline-value">Feb 1 - Mar 15</div>
+                            </div>
+                            <div class="timeline-item">
+                                <div class="timeline-label">Submission</div>
+                                <div class="timeline-value">Apr 1</div>
+                            </div>
+                            <div class="timeline-item">
+                                <div class="timeline-label">Results</div>
+                                <div class="timeline-value">Apr 30</div>
+                            </div>
+                        </div>
+                        <div class="grant-actions">
+                            <button class="btn btn-outline-dark">Details</button>
+                            <button class="btn btn-accent">Register</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Crowdfunding Section -->
+        <section>
+            <div class="section-header">
+                <h3 class="section-title">🤝 Community Crowdfunding</h3>
+                <button class="btn btn-success">Start a Campaign</button>
+            </div>
+            <div class="grants-grid">
+                <!-- Crowdfund 1 -->
+                <div class="crowdfund-card">
+                    <div class="crowdfund-header">
+                        <div class="crowdfund-researcher">
+                            <div class="researcher-avatar">VK</div>
+                            <div class="researcher-info">
+                                <h4>Dr. Vuthy Khem</h4>
+                                <span>National Institute of Education</span>
+                            </div>
+                        </div>
+                        <h3 class="crowdfund-title">Documenting Indigenous Teaching Practices in Mondulkiri</h3>
+                        <p class="crowdfund-description">Field research to document and preserve traditional teaching methods used by Bunong communities, creating resources for culturally responsive education.</p>
+                    </div>
+                    <div class="crowdfund-progress">
+                        <div class="progress-stats">
+                            <span class="progress-raised">$1,850</span>
+                            <span class="progress-goal">of $3,000 goal</span>
+                        </div>
+                        <div class="progress-bar-container">
+                            <div class="progress-bar" style="width: 62%"></div>
+                        </div>
+                        <div class="progress-meta">
+                            <span>42 backers</span>
+                            <span>18 days left</span>
+                        </div>
+                    </div>
+                    <div class="crowdfund-actions">
+                        <button class="btn btn-outline-dark">Learn More</button>
+                        <button class="btn btn-success">Back This Project</button>
+                    </div>
+                </div>
+
+                <!-- Crowdfund 2 -->
+                <div class="crowdfund-card">
+                    <div class="crowdfund-header">
+                        <div class="crowdfund-researcher">
+                            <div class="researcher-avatar">SN</div>
+                            <div class="researcher-info">
+                                <h4>Sreymom Nop</h4>
+                                <span>Royal University of Phnom Penh</span>
+                            </div>
+                        </div>
+                        <h3 class="crowdfund-title">Mobile Learning App for Rural Students</h3>
+                        <p class="crowdfund-description">Developing and testing a low-bandwidth mobile app to deliver educational content to students in areas with limited internet connectivity.</p>
+                    </div>
+                    <div class="crowdfund-progress">
+                        <div class="progress-stats">
+                            <span class="progress-raised">$4,200</span>
+                            <span class="progress-goal">of $5,000 goal</span>
+                        </div>
+                        <div class="progress-bar-container">
+                            <div class="progress-bar" style="width: 84%"></div>
+                        </div>
+                        <div class="progress-meta">
+                            <span>78 backers</span>
+                            <span>5 days left</span>
+                        </div>
+                    </div>
+                    <div class="crowdfund-actions">
+                        <button class="btn btn-outline-dark">Learn More</button>
+                        <button class="btn btn-success">Back This Project</button>
+                    </div>
+                </div>
+
+                <!-- Crowdfund 3 -->
+                <div class="crowdfund-card">
+                    <div class="crowdfund-header">
+                        <div class="crowdfund-researcher">
+                            <div class="researcher-avatar">PC</div>
+                            <div class="researcher-info">
+                                <h4>Phalla Chheng</h4>
+                                <span>MoEYS Research Division</span>
+                            </div>
+                        </div>
+                        <h3 class="crowdfund-title">Teacher Wellbeing Survey Across 25 Provinces</h3>
+                        <p class="crowdfund-description">A comprehensive nationwide survey examining teacher mental health, job satisfaction, and burnout to inform policy recommendations.</p>
+                    </div>
+                    <div class="crowdfund-progress">
+                        <div class="progress-stats">
+                            <span class="progress-raised">$890</span>
+                            <span class="progress-goal">of $4,000 goal</span>
+                        </div>
+                        <div class="progress-bar-container">
+                            <div class="progress-bar" style="width: 22%"></div>
+                        </div>
+                        <div class="progress-meta">
+                            <span>23 backers</span>
+                            <span>35 days left</span>
+                        </div>
+                    </div>
+                    <div class="crowdfund-actions">
+                        <button class="btn btn-outline-dark">Learn More</button>
+                        <button class="btn btn-success">Back This Project</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        // Tab switching
+        document.querySelectorAll('.funding-tab').forEach(tab => {
+            tab.addEventListener('click', function() {
+                document.querySelectorAll('.funding-tab').forEach(t => t.classList.remove('active'));
+                this.classList.add('active');
+            });
+        });
+    </script>
+</body>
+</html>
